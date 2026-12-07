@@ -28,7 +28,13 @@
   </section>
 </main>
 <script>
-  document.getElementById(/^\/b\//.test(location.pathname) ? "tag" : "missing").hidden = false;
+  (function () {
+    var isTag = /^\/b\//.test(location.pathname);
+    document.getElementById(isTag ? "tag" : "missing").hidden = false;
+    if (isTag && /iPhone|iPad|iPod/i.test(navigator.userAgent || "")) {
+      location.replace("https://apps.apple.com/app/id6819272894");
+    }
+  })();
 </script>
 <footer class="wrap"><a href="/support/">Поддержка</a><a href="/privacy/">Конфиденциальность</a><p class="small">© 2026 Focus Block</p></footer>
 </body></html>
