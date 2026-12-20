@@ -918,6 +918,73 @@ p {
   display: none;
 }
 
+.field-pvz {
+  position: relative;
+}
+
+.pvz-suggest {
+  position: relative;
+  z-index: 20;
+  max-height: 240px;
+  overflow-y: auto;
+  border-radius: 10px;
+  border: 1px solid var(--light-line-strong);
+  background: var(--obsidian);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.pvz-suggest[hidden] {
+  display: none;
+}
+
+.pvz-suggest-item {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--light-line);
+  background: transparent;
+  color: var(--light);
+  cursor: pointer;
+}
+
+.pvz-suggest-item:last-child {
+  border-bottom: 0;
+}
+
+.pvz-suggest-item strong {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.pvz-suggest-item span {
+  font-size: 12px;
+  color: var(--light-hint);
+}
+
+.pvz-suggest-item:hover,
+.pvz-suggest-item.is-active {
+  background: var(--graphite);
+}
+
+.pvz-suggest-empty {
+  padding: 12px;
+  font-size: 13px;
+  color: var(--light-hint);
+}
+
+.pvz-picked {
+  font-size: 12px;
+  color: #86efac;
+}
+
+.pvz-picked[hidden] {
+  display: none;
+}
+
 .map-modal-backdrop {
   position: fixed;
   inset: 0;

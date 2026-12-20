@@ -350,12 +350,15 @@
         </select>
       </div>
 
-      <div class="field">
+      <div class="field field-pvz">
         <div class="field-label-row">
           <label for="orderPvz">Город и&nbsp;удобный адрес ПВЗ</label>
           <button type="button" class="pvz-map-btn" id="openPvzMap">Выбрать на&nbsp;карте</button>
         </div>
-        <input id="orderPvz" name="pvz_address" type="text" required placeholder="Москва, ул. Покровка, 20">
+        <input id="orderPvz" name="pvz_address" type="text" required autocomplete="off" placeholder="Выберите на карте или введите адрес ПВЗ">
+        <input id="orderPvzCode" name="pvz_code" type="hidden" value="">
+        <div class="pvz-suggest" id="pvzSuggest" role="listbox" aria-label="Пункты выдачи СДЭК" hidden></div>
+        <div class="pvz-picked" id="pvzPicked" hidden></div>
       </div>
 
       <div class="field">
@@ -490,18 +493,170 @@
     const mapCityBar = document.getElementById("mapCityBar");
     const mapLoading = document.getElementById("mapLoading");
     const pvzInput = document.getElementById("orderPvz");
+    const pvzCodeInput = document.getElementById("orderPvzCode");
+    const pvzSuggest = document.getElementById("pvzSuggest");
+    const pvzPicked = document.getElementById("pvzPicked");
+    const CDEK_SEARCH_URL = "https://api.focusblock.ru/api/pvz/cdek";
 
     let yaWidgetMounted = false;
     let yaScriptLoading = false;
     let selectedCity = "Москва";
+    let cdekItems = [];
+    let cdekActiveIdx = -1;
+    let cdekTimer = null;
+    let cdekAbort = null;
+
+    const clearCdekSelection = () => {
+      if (pvzCodeInput) pvzCodeInput.value = "";
+      if (pvzPicked) {
+        pvzPicked.hidden = true;
+        pvzPicked.textContent = "";
+      }
+    };
+
+    const hideCdekSuggest = () => {
+      if (pvzSuggest) {
+        pvzSuggest.hidden = true;
+        pvzSuggest.innerHTML = "";
+      }
+      cdekItems = [];
+      cdekActiveIdx = -1;
+    };
+
+    const applyCdekItem = (item) => {
+      if (!item || !pvzInput || !pvzCodeInput) return;
+      pvzInput.value = item.full_address;
+      pvzCodeInput.value = item.code;
+      if (pvzPicked) {
+        const label = item.pvz_type === "POSTAMAT" ? "Постамат СДЭК" : "ПВЗ СДЭК";
+        pvzPicked.textContent = "✓ " + label + " выбран · " + item.code;
+        pvzPicked.hidden = false;
+      }
+      hideCdekSuggest();
+      if (statusBox && statusBox.dataset.kind === "pvz-error") {
+        statusBox.hidden = true;
+      }
+    };
+
+    const renderCdekSuggest = (items, emptyMessage) => {
+      if (!pvzSuggest) return;
+      pvzSuggest.innerHTML = "";
+      cdekItems = items;
+      cdekActiveIdx = -1;
+
+      if (!items.length) {
+        if (emptyMessage) {
+          const emptyEl = document.createElement("div");
+          emptyEl.className = "pvz-suggest-empty";
+          emptyEl.textContent = emptyMessage;
+          pvzSuggest.appendChild(emptyEl);
+          pvzSuggest.hidden = false;
+        } else {
+          pvzSuggest.hidden = true;
+        }
+        return;
+      }
+
+      items.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pvz-suggest-item";
+        btn.setAttribute("role", "option");
+        btn.dataset.idx = String(idx);
+
+        const title = document.createElement("strong");
+        title.textContent = item.full_address;
+
+        const meta = document.createElement("span");
+        const kind = item.pvz_type === "POSTAMAT" ? "Постамат" : "ПВЗ";
+        meta.textContent = [kind + " " + item.code, item.work_time].filter(Boolean).join(" · ");
+
+        btn.appendChild(title);
+        btn.appendChild(meta);
+        btn.addEventListener("pointerdown", (ev) => {
+          ev.preventDefault();
+          applyCdekItem(item);
+        });
+        pvzSuggest.appendChild(btn);
+      });
+      pvzSuggest.hidden = false;
+    };
+
+    const fetchCdekSuggestions = async (query) => {
+      if (!deliverySelect || deliverySelect.value !== "cdek") return;
+      const trimmed = query.trim();
+      if (trimmed.length < 2) {
+        hideCdekSuggest();
+        return;
+      }
+      if (cdekAbort) cdekAbort.abort();
+      cdekAbort = new AbortController();
+      try {
+        const res = await fetch(
+          CDEK_SEARCH_URL + "?q=" + encodeURIComponent(trimmed) + "&limit=10",
+          { signal: cdekAbort.signal }
+        );
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const items = Array.isArray(data.items) ? data.items : [];
+        renderCdekSuggest(
+          items,
+          items.length ? "" : "Пункты СДЭК не найдены — уточните город или улицу"
+        );
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        renderCdekSuggest([], "Не удалось загрузить список ПВЗ СДЭК");
+      }
+    };
+
+    if (pvzInput) {
+      pvzInput.addEventListener("input", () => {
+        if (!deliverySelect || deliverySelect.value !== "cdek") return;
+        clearCdekSelection();
+        clearTimeout(cdekTimer);
+        const val = pvzInput.value;
+        cdekTimer = setTimeout(() => fetchCdekSuggestions(val), 200);
+      });
+
+      pvzInput.addEventListener("keydown", (e) => {
+        if (!pvzSuggest || pvzSuggest.hidden || !cdekItems.length) return;
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          cdekActiveIdx = (cdekActiveIdx + 1) % cdekItems.length;
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          cdekActiveIdx = (cdekActiveIdx - 1 + cdekItems.length) % cdekItems.length;
+        } else if (e.key === "Enter" && cdekActiveIdx >= 0) {
+          e.preventDefault();
+          applyCdekItem(cdekItems[cdekActiveIdx]);
+          return;
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          hideCdekSuggest();
+          return;
+        } else {
+          return;
+        }
+        pvzSuggest.querySelectorAll(".pvz-suggest-item").forEach((el, i) => {
+          el.classList.toggle("is-active", i === cdekActiveIdx);
+        });
+      });
+
+      pvzInput.addEventListener("blur", () => {
+        setTimeout(hideCdekSuggest, 150);
+      });
+    }
 
     const syncMapButtonVisibility = () => {
       if (!openMapBtn || !deliverySelect) return;
       const isYandex = deliverySelect.value === "yandex";
       openMapBtn.hidden = !isYandex;
+      clearCdekSelection();
+      hideCdekSuggest();
+      pvzInput.value = "";
       pvzInput.placeholder = isYandex
         ? "Выберите на карте или введите адрес ПВЗ"
-        : "Москва, ул. Покровка, 20 (ПВЗ СДЭК)";
+        : "Начните вводить город или улицу (выбор из списка СДЭК)";
     };
     if (deliverySelect) {
       deliverySelect.addEventListener("change", syncMapButtonVisibility);
@@ -630,7 +785,16 @@
       e.preventDefault();
       if (form.elements.website.value.trim()) return;
 
+      if (form.elements.delivery_service.value === "cdek" && !(pvzCodeInput && pvzCodeInput.value.trim())) {
+        statusBox.hidden = false;
+        statusBox.dataset.kind = "pvz-error";
+        statusBox.textContent = "Выберите пункт выдачи СДЭК из выпадающего списка — введите город или улицу и нажмите на нужный ПВЗ.";
+        if (pvzInput) pvzInput.focus();
+        return;
+      }
+
       statusBox.hidden = true;
+      delete statusBox.dataset.kind;
       submitBtn.disabled = true;
       submitBtn.textContent = "Создаём платёж…";
 
@@ -641,6 +805,7 @@
         email: form.elements.email.value.trim(),
         delivery_service: form.elements.delivery_service.value,
         pvz_address: form.elements.pvz_address.value.trim(),
+        pvz_code: pvzCodeInput ? pvzCodeInput.value.trim() : "",
         promo_code: form.elements.promo_code.value.trim(),
         consent_version: "2026-12-20",
         ...utm
