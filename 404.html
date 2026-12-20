@@ -17,8 +17,10 @@
     <img class="mark" src="/img/mark.svg" alt="">
     <h1>Это Focus Block</h1>
     <p class="lead">Чтобы блок заработал, установите приложение Focus Block и приложите телефон к блоку ещё раз.</p>
-    <a class="button" href="https://apps.apple.com/app/id6819272894">Скачать в App Store</a>
-    <p class="small" style="margin-top:14px">Android — <a href="/get/">страница загрузки</a></p>
+    <a class="button" id="tag-cta" href="/get/?from=tag">Установить приложение</a>
+    <p class="small" id="tag-alt" style="margin-top:14px">
+      <a href="https://apps.apple.com/app/id6819272894">App Store (iPhone)</a> · <a href="/download/focusblock.apk" download="FocusBlock-1.0.0.apk">APK (Android)</a>
+    </p>
     <p class="small" style="margin-top:24px">Приложение уже установлено, а открылась эта страница? Откройте Focus Block и нажмите в нём кнопку блокировки.</p>
   </section>
   <section id="missing" class="center" hidden>
@@ -31,8 +33,13 @@
   (function () {
     var isTag = /^\/b\//.test(location.pathname);
     document.getElementById(isTag ? "tag" : "missing").hidden = false;
-    if (isTag && /iPhone|iPad|iPod/i.test(navigator.userAgent || "")) {
+    if (!isTag) return;
+
+    var ua = navigator.userAgent || "";
+    if (/iPhone|iPad|iPod/i.test(ua)) {
       location.replace("https://apps.apple.com/app/id6819272894");
+    } else if (/Android/i.test(ua)) {
+      location.replace("/get/?from=tag");
     }
   })();
 </script>

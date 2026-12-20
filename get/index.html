@@ -11,41 +11,56 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 <style>
-  .downloads { display: grid; gap: 12px; margin: 28px 0; }
-  .dl-btn { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--hairline); text-decoration: none; color: var(--primary); }
+  .downloads { display: grid; gap: 12px; margin: 28px 0; max-width: 560px; }
+  .dl-btn { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--hairline); text-decoration: none; color: var(--primary); transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out); }
+  .dl-btn:hover { border-color: var(--light-line-strong); transform: translateY(-1px); }
   .dl-btn.primary { background: var(--paper); color: var(--base); border-color: transparent; }
+  .dl-btn.primary:hover { transform: translateY(-1px); }
   .dl-btn.primary .sub { color: rgba(11, 12, 14, 0.62); }
-  .dl-btn.disabled { opacity: 0.55; pointer-events: none; }
+  .dl-btn.disabled { opacity: 0.48; pointer-events: none; }
   .dl-btn b { display: block; font-size: 17px; font-weight: 600; }
   .dl-btn .sub { display: block; font-size: 13px; color: var(--secondary); margin-top: 2px; }
-  .dl-btn .tag { font-size: 13px; font-weight: 600; opacity: 0.72; }
+  .dl-btn .tag { font-size: 13px; font-weight: 600; opacity: 0.78; white-space: nowrap; }
+  .android-steps { max-width: 560px; margin: 24px 0 28px; padding: 20px 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--hairline); }
+  .android-steps h2 { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 12px; color: var(--primary); }
+  .android-steps ol { margin: 0; padding-left: 20px; color: var(--secondary); font-size: 14px; line-height: 1.55; display: grid; gap: 8px; }
+  .android-steps strong { color: var(--primary); font-weight: 500; }
 </style>
 </head>
 <body>
 <header class="top wrap"><a href="/"><img src="/img/logo.svg" alt="Focus Block"></a></header>
 <main class="wrap" style="padding-top:24px">
   <img class="mark" src="/img/mark.svg" alt="" style="margin-left:0;width:68px;margin-bottom:20px">
-  <h1>Приложение Focus Block</h1>
-  <p class="lead">Бесплатное приложение для работы с физическим блоком. Без подписок и аккаунтов.</p>
+  <h1 id="page-title">Приложение Focus Block</h1>
+  <p class="lead" id="page-lead">Бесплатное приложение для работы с физическим блоком. Без подписок и аккаунтов.</p>
 
   <div class="downloads" id="downloads">
     <a class="dl-btn primary" id="btn-ios" href="https://apps.apple.com/app/id6819272894">
       <div><b>App Store</b><span class="sub">Для iPhone · iOS 17 или новее</span></div>
       <span class="tag">Скачать</span>
     </a>
-    <a class="dl-btn disabled" id="btn-rustore" href="#rustore">
-      <div><b>RuStore</b><span class="sub">Для Android · Android 8.0+ с NFC</span></div>
+    <a class="dl-btn" id="btn-apk" href="/download/focusblock.apk" download="FocusBlock-1.0.0.apk">
+      <div><b>Скачать APK для Android</b><span class="sub" id="apk-meta">Официальная сборка · v1.0.0 · 1,4 МБ · Android 8.0+ с NFC</span></div>
+      <span class="tag">Скачать</span>
+    </a>
+    <a class="dl-btn disabled" id="btn-rustore" href="#rustore" aria-disabled="true">
+      <div><b>RuStore</b><span class="sub">Для Android · скоро</span></div>
       <span class="tag">Скоро</span>
     </a>
-    <a class="dl-btn disabled" id="btn-gplay" href="#google-play">
-      <div><b>Google Play</b><span class="sub">Для Android · Android 8.0+ с NFC</span></div>
-      <span class="tag">Скоро</span>
-    </a>
-    <a class="dl-btn disabled" id="btn-apk" href="#apk">
-      <div><b>Скачать APK напрямую</b><span class="sub">Официальная сборка Focus Block для Android</span></div>
+    <a class="dl-btn disabled" id="btn-gplay" href="#google-play" aria-disabled="true">
+      <div><b>Google Play</b><span class="sub">Для Android · скоро</span></div>
       <span class="tag">Скоро</span>
     </a>
   </div>
+
+  <section class="android-steps" id="android-steps">
+    <h2>Как установить на Android</h2>
+    <ol>
+      <li>Нажмите <strong>«Скачать APK для Android»</strong>, откройте файл и разрешите установку из браузера.</li>
+      <li>В приложении выберите отвлекающие программы и выдайте два системных разрешения: <strong>«Доступ к данным об использовании»</strong> и <strong>«Поверх других окон»</strong>.</li>
+      <li>Приложите телефон к белому кругу Focus Block — выбранные приложения закроются до следующего касания.</li>
+    </ol>
+  </section>
 
   <p class="small">После установки откройте приложение, выберите отвлекающие программы и приложите телефон к Focus Block.</p>
 </main>
@@ -53,18 +68,25 @@
   (function () {
     var ua = navigator.userAgent || "";
     var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    var fromTag = new URLSearchParams(location.search).get("from") === "tag";
+
+    if (fromTag) {
+      document.getElementById("page-title").textContent = "Это Focus Block";
+      document.getElementById("page-lead").textContent = "Установите приложение и приложите телефон к блоку ещё раз — фокус включится.";
+    }
+
     var list = document.getElementById("downloads");
+    var ios = document.getElementById("btn-ios");
+    var apk = document.getElementById("btn-apk");
+    var steps = document.getElementById("android-steps");
+
     if (isAndroid) {
-      var rustore = document.getElementById("btn-rustore");
-      var gplay = document.getElementById("btn-gplay");
-      var apk = document.getElementById("btn-apk");
-      document.getElementById("btn-ios").classList.remove("primary");
-      if (!rustore.classList.contains("disabled")) {
-        rustore.classList.add("primary");
-      }
+      ios.classList.remove("primary");
+      apk.classList.add("primary");
       list.insertBefore(apk, list.firstChild);
-      list.insertBefore(gplay, list.firstChild);
-      list.insertBefore(rustore, list.firstChild);
+    } else if (isIOS && steps) {
+      steps.hidden = true;
     }
   })();
 </script>
