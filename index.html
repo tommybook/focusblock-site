@@ -510,17 +510,15 @@
 
     const mountYaWidget = (city) => {
       if (!window.YaDelivery) return;
-      if (yaWidgetMounted && typeof window.YaDelivery.setParams === "function") {
-        window.YaDelivery.setParams({ city });
-        return;
-      }
-      const container = document.getElementById("yaDeliveryWidget");
-      if (container) container.innerHTML = "";
+      const stage = document.getElementById("yaDeliveryWidget");
+      if (!stage) return;
+      const pxHeight = Math.min(Math.round(window.innerHeight * 0.68), 540) + "px";
+      stage.innerHTML = "";
       window.YaDelivery.createWidget({
         containerId: "yaDeliveryWidget",
         params: {
           city,
-          size: { height: "100%", width: "100%" },
+          size: { height: pxHeight, width: "100%" },
           delivery_price: "Бесплатно",
           show_select_button: true,
           filter: {
@@ -535,19 +533,22 @@
 
     const ensureYaWidgetLoaded = () => {
       if (window.YaDelivery) {
-        mountYaWidget(selectedCity);
+        if (!yaWidgetMounted) mountYaWidget(selectedCity);
         return;
       }
       if (yaScriptLoading) return;
       yaScriptLoading = true;
       if (mapLoading) mapLoading.hidden = false;
 
-      const onReady = () => mountYaWidget(selectedCity);
-      window.addEventListener("YaNddWidgetLoad", onReady, { once: true });
+      const onReady = () => {
+        if (!yaWidgetMounted) mountYaWidget(selectedCity);
+      };
+      document.addEventListener("YaNddWidgetLoad", onReady, { once: true });
 
       const script = document.createElement("script");
       script.src = "https://widget-pvz.dostavka.yandex.net/widget.js";
       script.async = true;
+      script.onload = onReady;
       script.onerror = () => {
         yaScriptLoading = false;
         if (mapLoading) {
