@@ -1,21 +1,48 @@
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --obsidian: #0b0c0e;
-  --slate: #131518;
+  --graphite: #141619;
+  --raised: #1c1f24;
   --paper: #f4f4f0;
+  --paper-surface: #ecece6;
   --ink: #111315;
   --ink-muted: rgba(17, 19, 21, 0.66);
   --ink-line: rgba(17, 19, 21, 0.14);
   --light: #f4f4f0;
-  --light-muted: rgba(244, 244, 240, 0.68);
-  --light-hint: rgba(244, 244, 240, 0.46);
+  --light-muted: rgba(244, 244, 240, 0.66);
+  --light-hint: rgba(244, 244, 240, 0.44);
   --light-line: rgba(244, 244, 240, 0.12);
-  --light-line-strong: rgba(244, 244, 240, 0.24);
+  --light-line-strong: rgba(244, 244, 240, 0.26);
   --sage: #b9c1a3;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Compatibility tokens for /get/, /support/, /privacy/, 404 */
   --base: var(--obsidian);
-  --surface: var(--slate);
-  --raised: #1d2024;
+  --surface: var(--graphite);
   --primary: rgba(244, 244, 240, 0.94);
   --secondary: var(--light-muted);
   --tertiary: var(--light-hint);
@@ -37,9 +64,9 @@ body {
   overflow-x: clip;
   background-color: var(--obsidian);
   color: var(--light);
-  font-family: "SF Pro Display", "SF Pro Text", "Helvetica Neue", ui-sans-serif, sans-serif;
+  font-family: "Manrope", sans-serif;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.58;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -50,7 +77,8 @@ a {
 }
 
 button,
-input {
+input,
+select {
   font-family: inherit;
   font-size: inherit;
 }
@@ -60,29 +88,21 @@ input {
   outline-offset: 3px;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+.wrap {
+  width: min(1280px, calc(100% - 96px));
+  margin-inline: auto;
 }
 
-.wrap {
-  width: min(1220px, calc(100% - 80px));
-  margin-inline: auto;
+.num {
+  font-variant-numeric: tabular-nums;
 }
 
 h1,
 h2,
 h3 {
   margin-top: 0;
-  font-weight: 500;
-  letter-spacing: -0.045em;
+  font-weight: 600;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
@@ -91,20 +111,15 @@ p {
   text-wrap: pretty;
 }
 
-.num {
-  font-variant-numeric: tabular-nums;
-}
-
 /* =========================================================
    Header
    ========================================================= */
 .site-header {
-  position: relative;
-  z-index: 30;
-  min-height: 72px;
+  min-height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
   border-bottom: 1px solid var(--light-line);
 }
 
@@ -112,32 +127,26 @@ p {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .brand img {
   display: block;
-  width: 152px;
-  height: auto;
-}
-
-.brand-mark {
-  display: block;
-  width: 26px;
+  width: 144px;
   height: auto;
 }
 
 .header-nav {
   display: flex;
+  align-items: center;
   gap: 32px;
-  margin-left: auto;
-  margin-right: 40px;
+  font-size: 14px;
+  color: var(--light-muted);
 }
 
 .header-nav a {
-  color: var(--light-muted);
-  font-size: 14px;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.18s var(--ease-out);
 }
 
 .header-nav a:hover {
@@ -147,52 +156,110 @@ p {
 .header-cta {
   display: inline-flex;
   align-items: center;
-  min-height: 38px;
-  padding: 7px 16px;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
   border: 1px solid var(--light-line-strong);
-  border-radius: 8px;
+  background: transparent;
   color: var(--light);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
 }
 
 .header-cta:hover {
-  background: var(--light);
+  background: var(--paper);
   color: var(--obsidian);
+  border-color: var(--paper);
+}
+
+.header-back {
+  font-size: 14px;
+  color: var(--light-muted);
+  text-decoration: none;
+}
+
+.header-back:hover {
+  color: var(--light);
+}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--obsidian);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-primary:active {
+  transform: scale(0.99);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 26px;
+  border: 1px solid var(--light-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--light);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s var(--ease-out);
+}
+
+.btn-ghost:hover {
   border-color: var(--light);
 }
 
 /* =========================================================
-   Compact Single-Screen Hero (Vertical Right-Column Hardware)
+   Hero (Obsidian + White Disk)
    ========================================================= */
 .hero {
-  position: relative;
-  background: var(--obsidian);
-  padding-block: 28px 56px;
+  padding: 52px 0 72px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 56px;
   align-items: center;
-  gap: 48px;
-}
-
-.hero-copy {
-  max-width: 540px;
-  position: relative;
-  z-index: 4;
 }
 
 .hero-status {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--light-hint);
   margin-bottom: 20px;
-  font-size: 14px;
-  color: var(--light-muted);
 }
 
 .hero-status-dot {
@@ -202,1265 +269,391 @@ p {
   background: var(--sage);
 }
 
-h1 {
-  font-size: clamp(44px, 5vw, 72px);
-  line-height: 0.98;
+.hero h1 {
+  font-size: clamp(38px, 4.5vw, 64px);
+  line-height: 1.03;
   margin-bottom: 20px;
-  color: var(--light);
 }
 
 .hero-lead {
-  max-width: 480px;
-  margin-bottom: 30px;
+  max-width: 48ch;
+  font-size: 18px;
+  line-height: 1.55;
   color: var(--light-muted);
-  font-size: 17px;
-  line-height: 1.62;
+  margin-bottom: 34px;
 }
 
-/* Sleek unified Web3-style single-bar pre-order input */
-.preorder-block {
-  max-width: 492px;
-  scroll-margin-top: 32px;
-}
-
-.preorder-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.preorder-bar {
+.buy-row {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px;
-  background: #14161a;
-  border: 1px solid var(--light-line-strong);
-  border-radius: 10px;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
 }
 
-.preorder-bar:focus-within {
-  border-color: rgba(244, 244, 240, 0.55);
-  background: #171a1f;
-}
-
-.preorder-input {
-  flex: 1 1 0%;
-  min-width: 0;
-  height: 42px;
-  padding: 0 12px;
-  background: transparent;
-  border: 0;
-  color: var(--light);
-  font-size: 16px;
-  outline: none;
-}
-
-.preorder-input::placeholder {
-  color: var(--light-hint);
-}
-
-.preorder-btn {
-  flex: 0 0 auto;
-  height: 42px;
-  padding: 0 18px;
-  background: var(--light);
-  color: var(--obsidian);
-  border: 0;
-  border-radius: 7px;
-  font-size: 14px;
+.hero-price {
+  font-size: 26px;
   font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-.preorder-btn:hover {
-  background: #ffffff;
-  transform: translateY(-1px);
-}
-
-.preorder-btn:active {
-  transform: translateY(0);
-}
-
-.consent-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 13px;
-  color: var(--light-hint);
-  line-height: 1.45;
-  cursor: pointer;
-}
-
-.consent-row input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  margin: 2px 0 0;
-  flex-shrink: 0;
-  accent-color: var(--sage);
-  cursor: pointer;
-}
-
-.consent-row a {
-  color: var(--light-muted);
-}
-
-.form-success {
-  display: none;
-  padding: 14px 0;
-  border-top: 1px solid var(--sage);
-  border-bottom: 1px solid var(--light-line);
+  letter-spacing: -0.03em;
   color: var(--light);
-  font-size: 15px;
-  line-height: 1.55;
 }
 
 .hero-meta {
-  margin-top: 18px;
-  font-size: 14px;
+  margin: 0;
+  font-size: 13px;
   color: var(--light-hint);
+  line-height: 1.5;
 }
 
-.hero-scroll-cue {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--light-line);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 13px;
+.hero-meta a {
   color: var(--light-muted);
 }
 
-.scroll-indicator {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 1.5px solid var(--light-muted);
-  flex-shrink: 0;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.hero.is-locked .scroll-indicator {
-  background: var(--sage);
-  border-color: var(--sage);
-}
-
-/* =========================================================
-   Right Column: Vertical Focus Block + Upright Dark iPhone 16 Pro
-   ========================================================= */
-.hero-visual {
-  position: relative;
-  width: 100%;
-  max-width: 440px;
-  height: 564px;
-  margin-inline: auto;
-  cursor: pointer;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Studio ambient light centered behind vertical hardware axis */
-.hero-ambient {
-  position: absolute;
-  top: -90px;
-  left: 50%;
-  width: 300px;
-  height: 300px;
-  margin-left: -150px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(185, 193, 163, 0.14) 0%, rgba(160, 178, 220, 0.05) 38%, transparent 70%);
-  pointer-events: none;
-  transition: opacity 0.45s ease, transform 0.6s var(--ease-out);
-  opacity: 0.72;
-}
-
-.hero.is-locked .hero-ambient {
-  opacity: 1;
-  transform: scale(1.1);
-}
-
-.hero-orbit {
-  position: absolute;
-  top: 52px;
-  left: 50%;
-  border-radius: 50%;
-  border: 1px solid rgba(244, 244, 240, 0.055);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  transition: border-color 0.45s ease, transform 0.6s var(--ease-out);
-}
-
-.hero-orbit-1 {
-  width: 190px;
-  height: 190px;
-}
-
-.hero-orbit-2 {
-  width: 310px;
-  height: 310px;
-  border-color: rgba(244, 244, 240, 0.032);
-}
-
-.hero.is-locked .hero-orbit-1 {
-  border-color: rgba(185, 193, 163, 0.25);
-  transform: translate(-50%, -50%) scale(1.05);
-}
-
-.hero.is-locked .hero-orbit-2 {
-  border-color: rgba(185, 193, 163, 0.11);
-  transform: translate(-50%, -50%) scale(1.03);
-}
-
-/* Real Focus Block photo centered on vertical axis (zero stacking context for pure lighten blend) */
-.hero-block {
-  position: absolute;
-  top: -28px;
-  left: 50%;
-  width: 232px;
-  margin-left: -116px;
-  pointer-events: none;
-}
-
-.hero-block-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  mix-blend-mode: lighten;
-  filter: contrast(1.06);
-  mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 54%, transparent 98%);
-  -webkit-mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 54%, transparent 98%);
-}
-
-/* Subtle vertical alignment hairline between Focus Block and iPhone at rest */
-.tap-guide {
-  position: absolute;
-  top: 96px;
-  left: 50%;
-  width: 1px;
-  height: 28px;
-  margin-left: -0.5px;
-  background: linear-gradient(180deg, rgba(185, 193, 163, 0.52) 0%, rgba(244, 244, 240, 0.05) 100%);
-  pointer-events: none;
-  opacity: 0.85;
-  transition: opacity 0.25s ease;
-}
-
-.hero.is-locked .tap-guide {
-  opacity: 0;
-}
-
-/* Persistent soft hardware resonance ring around Focus Block while locked */
-.contact-halo {
-  position: absolute;
-  top: 52px;
-  left: 50%;
-  width: 126px;
-  height: 126px;
-  border-radius: 50%;
-  border: 1px solid rgba(185, 193, 163, 0.44);
-  box-shadow: 0 0 26px rgba(185, 193, 163, 0.22);
-  transform: translate(-50%, -50%) scale(0.76);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 4;
-  transition: opacity 0.45s ease, transform 0.6s var(--ease-out);
-}
-
-.hero.is-locked .contact-halo {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-/* Concentric NFC contact wave centered on Focus Block's white inlay */
-.contact-wave {
-  position: absolute;
-  top: 52px;
-  left: 50%;
-  width: 22px;
-  height: 22px;
-  margin-top: -11px;
-  margin-left: -11px;
-  border-radius: 50%;
-  border: 1.5px solid var(--sage);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 8;
-}
-
-.contact-wave-2 {
-  border-color: rgba(244, 244, 240, 0.55);
-}
-
-.hero-visual.pulse-active .contact-wave {
-  animation: nfc-ring 1s var(--ease-out) forwards;
-}
-
-.hero-visual.pulse-active .contact-wave-2 {
-  animation: nfc-ring 1.2s 0.16s var(--ease-out) forwards;
-}
-
-@keyframes nfc-ring {
-  0% { transform: scale(1); opacity: 0.92; }
-  100% { transform: scale(9.5); opacity: 0; }
-}
-
-/* =========================================================
-   Photorealistic Upright iPhone 16 Pro (Black Titanium)
-   ========================================================= */
-.iphone-rig {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 228px;
-  height: 432px;
-  margin-left: -114px;
-  z-index: 6;
-  transform-origin: center top;
-  transform:
-    perspective(1200px)
-    translate3d(0, var(--py, 0px), 0)
-    rotateX(var(--prx, 5deg))
-    scale(var(--pscale, 0.985));
-  will-change: transform;
-}
-
-/* Machined Grade-5 Black Titanium Outer Chassis with clean bottom 3D depth */
-.iphone-chassis {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 42px;
-  padding: 4px;
-  background: linear-gradient(
-    145deg,
-    #787e8a 0%,
-    #383d46 12%,
-    #1b1e24 32%,
-    #0e1014 54%,
-    #2e333c 78%,
-    #6a717e 92%,
-    #2c3038 100%
-  );
-  box-shadow:
-    0 2px 0 0 #262a32,
-    0 5px 0 0 #171a20,
-    0 8px 0 0 #0e1014,
-    0 34px 66px rgba(0, 0, 0, 0.88),
-    0 12px 24px rgba(0, 0, 0, 0.68),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
-    inset 0 1px 2px rgba(255, 255, 255, 0.36);
-}
-
-/* Specular contact light across top-center titanium rim when meeting Focus Block */
-.iphone-contact-rim {
-  position: absolute;
-  inset: -1px;
-  border-radius: 43px;
-  background: radial-gradient(ellipse 70% 18% at 50% 0%, rgba(226, 234, 206, 0.8) 0%, rgba(185, 193, 163, 0.24) 44%, transparent 74%);
-  opacity: var(--contact, 0);
-  pointer-events: none;
-  z-index: 1;
-  transition: opacity 0.3s ease;
-}
-
-/* Physical machined titanium side buttons */
-.hw-btn {
-  position: absolute;
-  background: linear-gradient(180deg, #626874 0%, #2a2e36 48%, #4b505c 100%);
-  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.28), 0 1px 3px rgba(0, 0, 0, 0.7);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.hw-action {
-  left: -2.5px;
-  top: 82px;
-  width: 2.5px;
-  height: 19px;
-  border-radius: 2px 0 0 2px;
-}
-
-.hw-vol-up {
-  left: -2.5px;
-  top: 112px;
-  width: 2.5px;
-  height: 34px;
-  border-radius: 2px 0 0 2px;
-}
-
-.hw-vol-down {
-  left: -2.5px;
-  top: 155px;
-  width: 2.5px;
-  height: 34px;
-  border-radius: 2px 0 0 2px;
-}
-
-.hw-power {
-  right: -2.5px;
-  top: 122px;
-  width: 3px;
-  height: 50px;
-  border-radius: 0 2px 2px 0;
-}
-
-.hw-cam-ctrl {
-  right: -2px;
-  top: 262px;
-  width: 2px;
-  height: 34px;
-  border-radius: 0 2px 2px 0;
-  background: linear-gradient(180deg, #3c404a 0%, #1d2026 50%, #3a3e48 100%);
-}
-
-/* Authentic titanium antenna split bands */
-.hw-antenna {
-  position: absolute;
-  width: 4px;
-  height: 2px;
-  background: rgba(8, 9, 12, 0.85);
-  pointer-events: none;
-  z-index: 3;
-}
-
-.hw-ant-tl { left: 0; top: 52px; }
-.hw-ant-tr { right: 0; top: 52px; }
-.hw-ant-bl { left: 0; bottom: 52px; }
-.hw-ant-br { right: 0; bottom: 52px; }
-
-/* Ultra-thin uniform Black Titanium Bezel */
-.iphone-bezel {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  border-radius: 38px;
-  background: #020203;
-  padding: 7px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-/* Precision recessed top earpiece slit */
-.iphone-speaker {
-  position: absolute;
-  top: 2.5px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 36px;
-  height: 2px;
-  border-radius: 99px;
-  background: linear-gradient(90deg, #0b0c0e 0%, #262930 50%, #0b0c0e 100%);
-  z-index: 15;
-  pointer-events: none;
-}
-
-/* Super Retina XDR OLED Display */
-.iphone-oled {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 32px;
-  overflow: hidden;
-  background: #080a0f;
-  padding: 10px 10px 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: inset 0 0 0 0.75px rgba(255, 255, 255, 0.1);
-}
-
-/* Authentic iOS 18 Black Titanium Silk Wallpaper — calms down when Focus locks */
-.iphone-wallpaper {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse 95% 48% at 15% 18%, rgba(92, 118, 178, 0.48) 0%, transparent 64%),
-    radial-gradient(ellipse 85% 50% at 88% 42%, rgba(168, 128, 102, 0.34) 0%, transparent 62%),
-    radial-gradient(ellipse 80% 55% at 32% 78%, rgba(68, 92, 138, 0.36) 0%, transparent 65%),
-    radial-gradient(ellipse 70% 42% at 72% 84%, rgba(145, 152, 134, 0.18) 0%, transparent 64%),
-    linear-gradient(168deg, #101522 0%, #0a0d14 48%, #0d1016 100%);
-  transition: opacity 0.55s var(--ease-out), filter 0.55s var(--ease-out);
-}
-
-.hero.is-locked .iphone-wallpaper {
-  opacity: 0.42;
-  filter: saturate(0.45) brightness(0.75);
-}
-
-/* Subtle Ceramic Shield studio glass sheen */
-.iphone-glass-sheen {
-  position: absolute;
-  inset: 0;
-  border-radius: 32px;
-  background:
-    linear-gradient(
-      118deg,
-      rgba(255, 255, 255, 0.11) 0%,
-      rgba(255, 255, 255, 0.03) 22%,
-      transparent 24%
-    ),
-    radial-gradient(ellipse 65% 32% at 50% 0%, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 12;
-}
-
-/* iOS Status Bar + Compact Zero-Overlap Dynamic Island */
-.ios-top {
-  position: relative;
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 19px;
-  padding-inline: 4px;
-}
-
-.ios-time {
-  font-size: 10.5px;
-  font-weight: 600;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-}
-
-/* Compact Dynamic Island — strictly clear of 9:41 & signal icons */
-.dynamic-island {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 62px;
-  height: 18px;
-  border-radius: 12px;
-  background: #000000;
-  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 5px;
-  overflow: hidden;
-  transition: width 0.45s var(--ease-out), padding 0.45s var(--ease-out);
-  z-index: 10;
-}
-
-.island-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 3.5px;
-  font-size: 8.5px;
-  font-weight: 600;
-  color: var(--sage);
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.25s ease, transform 0.35s var(--ease-out);
-}
-
-.island-switch {
-  width: 11px;
-  height: 6.5px;
-  border-radius: 99px;
-  background: var(--sage);
-  position: relative;
-  flex-shrink: 0;
-}
-
-.island-switch::after {
-  content: "";
-  position: absolute;
-  top: 1px;
-  right: 1px;
-  width: 4.5px;
-  height: 4.5px;
-  border-radius: 50%;
-  background: #0b0c0e;
-}
-
-.island-sensors {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  flex-shrink: 0;
-}
-
-.island-ir {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 40%, #24192b 0%, #09070b 80%);
-}
-
-.island-lens {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #4668a8 0%, #142240 48%, #04070e 100%);
-  box-shadow: inset 0 0 0 0.8px rgba(255, 255, 255, 0.1);
-  flex-shrink: 0;
-}
-
-.hero.is-locked .dynamic-island {
-  width: 90px;
-  padding: 0 6px;
-}
-
-.hero.is-locked .island-label {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* iOS Status Icons (Signal + Battery) */
-.ios-indicators {
-  display: flex;
-  align-items: center;
-  gap: 3.5px;
-}
-
-.ios-indicators svg {
-  display: block;
-  fill: #ffffff;
-}
-
-/* Focus Block Real iOS Widget (2x4 dark card) */
-.fb-widget {
-  position: relative;
-  z-index: 5;
-  margin-top: 8px;
-  padding: 9px 10px;
-  border-radius: 16px;
-  background: rgba(20, 23, 30, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  transition: background-color 0.35s ease, border-color 0.35s ease;
-}
-
-.hero.is-locked .fb-widget {
-  background: rgba(26, 31, 29, 0.92);
-  border-color: rgba(185, 193, 163, 0.38);
-}
-
-.fb-widget-left {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-
-.fb-widget-title {
-  font-size: 11px;
-  font-weight: 600;
-  color: #ffffff;
-  letter-spacing: -0.01em;
-}
-
-.fb-widget-sub {
-  font-size: 9.5px;
-  color: rgba(244, 244, 240, 0.65);
-  white-space: nowrap;
-  transition: color 0.3s ease;
-}
-
-.hero.is-locked .fb-widget-sub {
-  color: var(--sage);
-}
-
-/* Brand toggle pill inside widget */
-.fb-toggle {
-  width: 36px;
-  height: 20px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.14);
-  padding: 2.5px;
-  flex-shrink: 0;
-  transition: background-color 0.35s var(--ease-out);
-}
-
-.fb-toggle-knob {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--paper);
-  transform: translateX(0);
-  transition: transform 0.38s var(--ease-out), background-color 0.35s ease;
-}
-
-.hero.is-locked .fb-toggle {
-  background: var(--paper);
-}
-
-.hero.is-locked .fb-toggle-knob {
-  transform: translateX(16px);
-  background: #2e3338;
-}
-
-/* Realistic 4-Column iOS 18 SpringBoard App Grid */
-.ios-grid {
-  position: relative;
-  z-index: 5;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px 7px;
-  margin-top: 10px;
-}
-
-.ios-app {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3.5px;
-  position: relative;
-}
-
-.ios-icon {
-  position: relative;
-  width: 39px;
-  height: 39px;
-  border-radius: 9.5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.22);
-  transition: filter 0.4s ease, opacity 0.4s ease, transform 0.4s var(--ease-out);
-}
-
-.ios-icon svg {
-  width: 20px;
-  height: 20px;
-  fill: #ffffff;
-}
-
-/* Authentic iOS app palettes */
-.ic-ig {
-  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 65%, #285aeb 92%);
-}
-
-.ic-yt {
-  background: linear-gradient(160deg, #ff2e2e 0%, #c80e0e 100%);
-}
-
-.ic-tg {
-  background: linear-gradient(180deg, #37aee2 0%, #1e96c8 100%);
-}
-
-.ic-tt {
-  background: linear-gradient(155deg, #23262e 0%, #090a0d 100%);
-}
-
-.ic-x {
-  background: linear-gradient(155deg, #272b33 0%, #0d0e11 100%);
-}
-
-.ic-games {
-  background: linear-gradient(155deg, #8b5cf6 0%, #5b21b6 100%);
-}
-
-.ic-notes {
-  background: linear-gradient(180deg, #f5c542 0%, #f5c542 28%, #f7f7f4 28%, #ebebe6 100%);
-}
-
-.ic-notes-lines {
-  width: 20px;
-  height: 13px;
-  margin-top: 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.ic-notes-lines span {
-  display: block;
-  height: 1.5px;
-  background: rgba(17, 19, 21, 0.24);
-  border-radius: 1px;
-}
-
-.ic-cal {
-  background: linear-gradient(180deg, #fcfcf9 0%, #ecece7 100%);
-  flex-direction: column;
-  gap: 0;
-  color: #111315;
-}
-
-.ic-cal-day {
-  font-size: 7px;
-  font-weight: 700;
-  color: #d93829;
-  line-height: 1;
-  letter-spacing: 0.04em;
-}
-
-.ic-cal-num {
-  font-size: 16.5px;
-  font-weight: 400;
-  line-height: 1.05;
-  color: #111315;
-}
-
-/* Red iOS notification badges */
-.ios-badge {
-  position: absolute;
-  top: -3.5px;
-  right: -3.5px;
-  min-width: 14px;
-  height: 14px;
-  padding: 0 3.5px;
-  border-radius: 99px;
-  background: #ff3b30;
-  color: #ffffff;
-  font-size: 8px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
-  transition: transform 0.28s var(--ease-out), opacity 0.25s ease;
-  z-index: 3;
-}
-
-/* Authentic iOS Screen Time dim overlay + hourglass on locked apps */
-.ios-shield {
-  position: absolute;
-  inset: 0;
-  border-radius: 9.5px;
-  background: rgba(10, 11, 14, 0.72);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transform: scale(0.85);
-  transition: opacity 0.32s ease, transform 0.35s var(--ease-out);
-  z-index: 2;
-}
-
-.ios-shield svg {
-  width: 15px;
-  height: 15px;
-  fill: rgba(244, 244, 240, 0.92);
-}
-
-.ios-label {
-  font-size: 8.5px;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.9);
-  text-align: center;
-  line-height: 1.1;
-  white-space: nowrap;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
-  transition: opacity 0.3s ease;
-}
-
-/* Staggered lock cascade on distracting apps */
-.hero.is-locked .is-distracting .ios-icon {
-  filter: grayscale(100%) brightness(0.48);
-  transform: scale(0.95);
-}
-
-.hero.is-locked .is-distracting .ios-shield {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.hero.is-locked .is-distracting .ios-badge {
-  opacity: 0;
-  transform: scale(0);
-}
-
-.hero.is-locked .is-distracting .ios-label {
-  opacity: 0.42;
-}
-
-/* Focus Block Shield Toast Pill inside iOS screen when locked */
-.ios-lock-toast {
-  position: relative;
-  z-index: 5;
-  margin-top: auto;
-  margin-bottom: 8px;
-  padding: 8px 9px;
-  border-radius: 13px;
-  background: rgba(30, 34, 38, 0.92);
-  border: 1px solid rgba(244, 244, 240, 0.14);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  opacity: 0;
-  transform: translateY(7px) scale(0.97);
-  transition: opacity 0.35s ease, transform 0.4s var(--ease-out);
-}
-
-.hero.is-locked .ios-lock-toast {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.toast-mark {
-  width: 20px;
-  height: 12px;
-  flex-shrink: 0;
-}
-
-.toast-text {
-  font-size: 9px;
-  line-height: 1.25;
-  color: rgba(244, 244, 240, 0.72);
-}
-
-.toast-text strong {
-  display: block;
-  font-size: 9.5px;
-  font-weight: 600;
-  color: var(--paper);
-}
-
-/* Authentic iOS 18 Dock (Dark-Mode Sleek Utility Apps — Always Unlocked) */
-.ios-dock {
-  position: relative;
-  z-index: 5;
-  padding: 7px 8px;
+/* Hardware Interactive Stage */
+.hardware-stage {
+  background: var(--graphite);
+  border: 1px solid var(--light-line);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 24px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 7px;
-  justify-items: center;
+  gap: 20px;
 }
 
-.ios-dock .ios-icon {
-  width: 37px;
-  height: 37px;
-  border-radius: 9px;
+.stage-photo {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #08090b;
+  aspect-ratio: 16 / 11;
 }
 
-.ios-dock .ios-icon svg {
-  width: 18px;
-  height: 18px;
+.stage-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.ic-phone {
-  background: linear-gradient(180deg, #1d2b22 0%, #111914 100%);
-  border: 1px solid rgba(90, 240, 120, 0.2);
+.stage-demo {
+  display: grid;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--light-line);
 }
 
-.ic-phone svg {
-  fill: #4ce36b;
+.stage-demo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.ic-maps {
-  background: linear-gradient(180deg, #18263b 0%, #0f1724 100%);
-  border: 1px solid rgba(86, 165, 255, 0.22);
+.stage-demo-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--light);
 }
 
-.ic-maps svg {
-  fill: #54a8ff;
+.stage-demo-sub {
+  display: block;
+  font-size: 13px;
+  color: var(--light-muted);
+  margin-top: 2px;
 }
 
-.ic-msg {
-  background: linear-gradient(180deg, #1d2b22 0%, #111914 100%);
-  border: 1px solid rgba(90, 240, 120, 0.2);
+.stage-toggle-btn {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--light-line-strong);
+  background: transparent;
+  color: var(--light);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
 }
 
-.ic-msg svg {
-  fill: #4ce36b;
+.stage-toggle-btn:hover {
+  border-color: var(--light);
 }
 
-.ic-bank {
-  background: linear-gradient(180deg, #2d291b 0%, #18160f 100%);
-  border: 1px solid rgba(242, 206, 86, 0.24);
+.hardware-stage.is-locked .stage-toggle-btn {
+  background: var(--paper);
+  color: var(--obsidian);
+  border-color: var(--paper);
 }
 
-.ic-bank svg {
-  fill: #f0cc52;
+.stage-apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.ios-home-bar {
-  width: 82px;
-  height: 3.5px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.78);
-  margin: 6px auto 0;
-  position: relative;
-  z-index: 6;
+.app-chip {
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--light-line);
+  color: var(--light-muted);
+  transition: opacity 0.22s var(--ease-out), color 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
+}
+
+.hardware-stage.is-locked .app-chip.is-distracting {
+  opacity: 0.34;
+  text-decoration: line-through;
+}
+
+.hardware-stage.is-locked .app-chip.is-essential {
+  border-color: rgba(185, 193, 163, 0.38);
+  color: var(--light);
 }
 
 /* =========================================================
-   Comparison Chapters (Warm Paper & Obsidian)
+   Chapters (Warm Paper & Obsidian rhythm)
    ========================================================= */
 .chapter-paper {
   background: var(--paper);
   color: var(--ink);
-  padding-block: 112px;
-  scroll-margin-top: 24px;
-}
-
-.chapter-paper h2,
-.chapter-paper h3 {
-  color: var(--ink);
+  padding: 88px 0;
 }
 
 .chapter-dark {
   background: var(--obsidian);
   color: var(--light);
-  padding-block: 112px;
-  border-bottom: 1px solid var(--light-line);
-  scroll-margin-top: 24px;
+  padding: 88px 0;
 }
 
-.table-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 32px;
+.section-head {
+  max-width: 640px;
   margin-bottom: 44px;
 }
 
-.table-head h2 {
-  font-size: clamp(32px, 4vw, 50px);
-  line-height: 1.05;
-  margin: 0;
-  max-width: 640px;
+.section-head h2 {
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.08;
+  margin-bottom: 14px;
 }
 
-.table-head p {
-  font-size: 16px;
-  max-width: 380px;
-  margin: 0;
-  line-height: 1.6;
+.section-head p {
+  font-size: 17px;
+  margin-bottom: 0;
 }
 
-.chapter-paper .table-head p {
+.chapter-paper .section-head p {
   color: var(--ink-muted);
 }
 
-.chapter-dark .table-head p {
+.chapter-dark .section-head p {
   color: var(--light-muted);
 }
 
-/* Clean hairline comparison tables */
+/* Comparison Table */
 .compare-table {
   width: 100%;
   border-collapse: collapse;
+  font-size: 15px;
 }
 
 .compare-table th,
 .compare-table td {
-  padding: 22px 18px 22px 0;
   text-align: left;
+  padding: 18px 20px 18px 0;
   vertical-align: top;
-  font-size: 15px;
-  line-height: 1.55;
+  border-bottom: 1px solid var(--ink-line);
 }
 
 .compare-table th {
-  font-size: 14px;
-  font-weight: 500;
-  padding-top: 16px;
-  padding-bottom: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding-top: 0;
 }
 
 .compare-table td:first-child {
-  width: 26%;
-  font-weight: 500;
+  width: 24%;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .compare-table td:nth-child(2) {
-  width: 37%;
+  width: 38%;
+  color: var(--ink-muted);
 }
 
 .compare-table td:nth-child(3) {
-  width: 37%;
-}
-
-.chapter-paper .compare-table {
-  border-top: 1px solid rgba(17, 19, 21, 0.25);
-}
-
-.chapter-paper .compare-table th {
-  color: var(--ink-muted);
-  border-bottom: 1px solid var(--ink-line);
-}
-
-.chapter-paper .compare-table td {
-  border-bottom: 1px solid var(--ink-line);
-}
-
-.chapter-paper .compare-table td:first-child {
-  color: var(--ink);
-}
-
-.chapter-paper .compare-table td:nth-child(2) {
-  color: var(--ink-muted);
-}
-
-.chapter-paper .compare-table td:nth-child(3) {
+  width: 38%;
   color: var(--ink);
   font-weight: 500;
+  padding-right: 0;
 }
 
-.chapter-paper .col-focusblock {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.chapter-dark .compare-table {
-  border-top: 1px solid var(--light-line-strong);
-}
-
-.chapter-dark .compare-table th {
-  color: var(--light-hint);
-  border-bottom: 1px solid var(--light-line);
-}
-
-.chapter-dark .compare-table td {
-  border-bottom: 1px solid var(--light-line);
-}
-
-.chapter-dark .compare-table td:first-child {
-  color: var(--light);
-}
-
-.chapter-dark .compare-table td:nth-child(2) {
-  color: var(--light-muted);
-}
-
-.chapter-dark .compare-table td:nth-child(3) {
-  color: var(--light);
-}
-
-.chapter-dark .col-focusblock {
-  color: var(--sage);
-  font-weight: 600;
-}
-
-/* =========================================================
-   In The Box (Obsidian — borderless Focus Block photo)
-   ========================================================= */
-.box-grid {
+.economy-strip {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ink-line);
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 64px;
-  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
 }
 
-.box-media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-}
-
-.box-media img {
+.economy-strip strong {
   display: block;
-  width: 100%;
-  max-width: 480px;
-  height: auto;
-  mix-blend-mode: lighten;
-  mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, #000 56%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, #000 56%, transparent 100%);
-}
-
-.box-copy h2 {
-  font-size: clamp(34px, 4vw, 52px);
-  line-height: 1.04;
-  margin-bottom: 20px;
-}
-
-.box-copy > p {
-  font-size: 17px;
-  color: var(--light-muted);
-  margin-bottom: 36px;
-  max-width: 460px;
-}
-
-.box-specs {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  border-top: 1px solid var(--light-line);
-}
-
-.box-specs li {
-  padding: 18px 0;
-  border-bottom: 1px solid var(--light-line);
-  display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 20px;
-  font-size: 15px;
-}
-
-.box-specs strong {
-  color: var(--light);
+  font-size: 24px;
   font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
 }
 
-.box-specs span {
-  color: var(--light-muted);
+.economy-strip span {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.5;
 }
 
-/* =========================================================
-   FAQ (Warm Paper)
-   ========================================================= */
-.faq-layout {
+/* Interior Scenes */
+.scenes-grid {
   display: grid;
-  grid-template-columns: 0.75fr 1.25fr;
-  gap: 72px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px;
   align-items: start;
 }
 
-.faq-side h2 {
-  font-size: clamp(32px, 3.8vw, 48px);
-  line-height: 1.06;
-  margin-bottom: 16px;
-}
-
-.faq-side p {
-  color: var(--ink-muted);
-  font-size: 16px;
+.scene-item {
   margin: 0;
 }
 
-.faq-list {
+.scene-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--light-line);
+  background: var(--graphite);
+  aspect-ratio: 4 / 3.4;
+}
+
+.scene-item--tall .scene-frame {
+  aspect-ratio: 4 / 4.4;
+}
+
+.scene-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene-item figcaption {
+  margin-top: 14px;
+  display: grid;
+  gap: 4px;
+}
+
+.scene-item strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--light);
+}
+
+.scene-item span {
+  font-size: 14px;
+  color: var(--light-muted);
+}
+
+/* In The Box + Specs */
+.kit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.kit-media {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0b0c0e;
+  aspect-ratio: 4 / 3;
+}
+
+.kit-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   border-top: 1px solid var(--ink-line);
 }
 
-.faq-entry {
+.kit-list li {
+  padding: 18px 0;
   border-bottom: 1px solid var(--ink-line);
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
 }
 
-.faq-trigger {
-  padding: 24px 0;
-  font-size: 17px;
-  font-weight: 500;
+.kit-list strong {
+  font-size: 15px;
+  font-weight: 600;
   color: var(--ink);
-  cursor: pointer;
+}
+
+.kit-list span {
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.kit-list a {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* FAQ */
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.faq-list {
+  border-top: 1px solid var(--light-line);
+}
+
+.faq-entry {
+  border-bottom: 1px solid var(--light-line);
+}
+
+.faq-entry summary {
   list-style: none;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 20px;
-  user-select: none;
+  padding: 20px 0;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--light);
 }
 
-.faq-trigger::-webkit-details-marker {
+.faq-entry summary::-webkit-details-marker {
   display: none;
 }
 
 .faq-plus {
+  width: 16px;
+  height: 16px;
   position: relative;
-  width: 14px;
-  height: 14px;
   flex-shrink: 0;
+  opacity: 0.7;
 }
 
 .faq-plus::before,
@@ -1469,10 +662,10 @@ h1 {
   position: absolute;
   top: 50%;
   left: 0;
-  width: 14px;
+  width: 16px;
   height: 1.5px;
-  background: var(--ink-muted);
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  background: currentColor;
+  transition: transform 0.2s var(--ease-out);
 }
 
 .faq-plus::after {
@@ -1481,345 +674,477 @@ h1 {
 
 .faq-entry[open] .faq-plus::after {
   transform: rotate(0deg);
-  opacity: 0;
 }
 
 .faq-body {
-  padding: 0 36px 24px 0;
-  color: var(--ink-muted);
+  padding: 0 32px 22px 0;
   font-size: 15px;
-  line-height: 1.65;
+  color: var(--light-muted);
+  line-height: 1.6;
 }
 
 .faq-body p {
   margin: 0;
 }
 
-/* =========================================================
-   Closing Pre-order (Obsidian)
-   ========================================================= */
-.closing-section {
-  position: relative;
-  padding-block: 116px;
-  text-align: center;
-  overflow: hidden;
-  border-bottom: 1px solid var(--light-line);
-}
-
-.closing-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  border: 1px solid rgba(244, 244, 240, 0.06);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
+/* Closing Purchase Band */
+.closing {
+  padding: 84px 0 92px;
+  border-top: 1px solid var(--light-line);
 }
 
 .closing-inner {
-  position: relative;
-  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.closing-copy {
   max-width: 540px;
-  margin-inline: auto;
 }
 
-.closing-mark {
-  display: block;
-  width: 34px;
-  height: auto;
-  margin: 0 auto 24px;
+.closing-copy h2 {
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.06;
+  margin-bottom: 12px;
 }
 
-.closing-inner h2 {
-  font-size: clamp(36px, 4.6vw, 56px);
-  line-height: 1.03;
-  margin-bottom: 18px;
-}
-
-.closing-inner > p {
+.closing-copy p {
+  margin: 0;
+  font-size: 16px;
   color: var(--light-muted);
-  font-size: 17px;
-  margin-bottom: 32px;
 }
 
-.closing-form-wrap {
-  text-align: left;
-  margin-inline: auto;
+.closing-action {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
 }
 
-/* =========================================================
-   Footer & Mobile Sticky Bar
-   ========================================================= */
+/* Footer */
 .site-footer {
-  padding-block: 40px;
-  background: var(--obsidian);
+  border-top: 1px solid var(--light-line);
+  padding: 36px 0 44px;
+  font-size: 13px;
+  color: var(--light-hint);
 }
 
 .footer-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 24px;
-  font-size: 14px;
-  color: var(--light-hint);
+  flex-wrap: wrap;
 }
 
 .footer-links {
   display: flex;
+  align-items: center;
+  gap: 22px;
   flex-wrap: wrap;
-  gap: 28px;
 }
 
 .footer-links a {
-  color: var(--light-muted);
   text-decoration: none;
-  transition: color 0.2s ease;
+  color: var(--light-muted);
 }
 
 .footer-links a:hover {
   color: var(--light);
 }
 
-.mobile-sticky {
-  display: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 90;
-  background: var(--slate);
-  border-top: 1px solid var(--light-line-strong);
-  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
-  transform: translateY(100%);
-  transition: transform 0.25s var(--ease-out);
-}
-
-.mobile-sticky.is-visible {
-  transform: translateY(0);
-}
-
-.mobile-sticky-inner {
+.footer-legal {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--light-line);
+  font-size: 12px;
+  color: var(--light-hint);
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-}
-
-.mobile-sticky-title {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--light);
-}
-
-.mobile-sticky-cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  background: var(--light);
-  color: var(--obsidian);
-  border-radius: 7px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 /* =========================================================
-   Responsive
+   Checkout Slide-Over Drawer
    ========================================================= */
-@media (max-width: 1020px) {
-  .wrap {
-    width: calc(100% - 48px);
-  }
-  .hero {
-    padding-block: 36px 64px;
-  }
-  .hero-grid,
-  .box-grid,
-  .faq-layout {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
-  .hero-scroll-cue {
-    display: none;
-  }
-  .chapter-paper,
-  .chapter-dark {
-    padding-block: 80px;
-  }
-  .table-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(6, 7, 9, 0.72);
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  justify-content: flex-end;
 }
 
-@media (max-width: 680px) {
+.drawer-backdrop[hidden] {
+  display: none;
+}
+
+.drawer {
+  width: min(480px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--graphite);
+  border-left: 1px solid var(--light-line);
+  padding: 28px 28px calc(40px + env(safe-area-inset-bottom));
+  color: var(--light);
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--light-line);
+  margin-bottom: 22px;
+}
+
+.drawer-head h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.drawer-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--light-line);
+  background: transparent;
+  color: var(--light);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.drawer-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--obsidian);
+  border: 1px solid var(--light-line);
+  margin-bottom: 20px;
+}
+
+.drawer-summary strong {
+  display: block;
+  font-size: 15px;
+}
+
+.drawer-summary span {
+  display: block;
+  font-size: 12px;
+  color: var(--light-hint);
+  margin-top: 2px;
+}
+
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--light-line-strong);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.qty-control button {
+  background: transparent;
+  border: 0;
+  color: var(--light);
+  font-size: 17px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.qty-control span {
+  min-width: 18px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--light);
+  margin: 0;
+}
+
+.checkout-form {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  color: var(--light-muted);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--light-line-strong);
+  background: var(--obsidian);
+  color: var(--light);
+  font-size: 16px;
+}
+
+.field input::placeholder {
+  color: var(--light-hint);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--light-muted);
+  cursor: pointer;
+}
+
+.check-row input {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--paper);
+}
+
+.drawer-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--light-line);
+  margin-top: 4px;
+}
+
+.drawer-total span {
+  font-size: 13px;
+  color: var(--light-hint);
+}
+
+.drawer-total strong {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.checkout-status {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--light-line-strong);
+  background: var(--obsidian);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--light-muted);
+}
+
+.checkout-status[hidden] {
+  display: none;
+}
+
+/* =========================================================
+   Subpages (/get/, /support/, /privacy/, /offer/, /consent/, 404)
+   ========================================================= */
+.top {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--light-line);
+}
+
+.top img {
+  display: block;
+  height: 22px;
+  width: auto;
+}
+
+.mark {
+  display: block;
+  margin: 0 auto 20px;
+  width: 56px;
+  height: auto;
+}
+
+.center {
+  text-align: center;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.lead {
+  font-size: 17px;
+  color: var(--light-muted);
+  max-width: 56ch;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--light-hint);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--obsidian);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.legal-doc {
+  max-width: 740px;
+  padding: 48px 0 72px;
+}
+
+.legal-doc h1 {
+  font-size: clamp(28px, 3.6vw, 40px);
+  margin-bottom: 10px;
+}
+
+.legal-doc h2 {
+  font-size: 19px;
+  margin: 30px 0 10px;
+}
+
+.legal-doc p,
+.legal-doc li {
+  color: var(--light-muted);
+  font-size: 15px;
+}
+
+.legal-doc strong {
+  color: var(--light);
+  font-weight: 600;
+}
+
+.legal-date {
+  font-size: 13px;
+  color: var(--light-hint);
+  margin-bottom: 28px;
+}
+
+footer.wrap {
+  padding: 32px 0 40px;
+  border-top: 1px solid var(--light-line);
+  margin-top: 56px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 13px;
+  color: var(--light-hint);
+}
+
+footer.wrap .small {
+  margin: 0 0 0 auto;
+}
+
+/* =========================================================
+   Responsive (390px mobile-first check)
+   ========================================================= */
+@media (max-width: 960px) {
   .wrap {
-    width: calc(100% - 36px);
+    width: calc(100% - 32px);
   }
+
   .header-nav {
     display: none;
   }
-  .hero-visual {
-    height: 526px;
-    max-width: 340px;
+
+  .hero {
+    padding: 28px 0 48px;
   }
-  .hero-block {
-    width: 210px;
-    margin-left: -105px;
-    top: -24px;
-  }
-  .hero-orbit,
-  .contact-halo,
-  .contact-wave {
-    top: 48px;
-  }
-  .hero-orbit-1 {
-    width: 164px;
-    height: 164px;
-  }
-  .hero-orbit-2 {
-    width: 260px;
-    height: 260px;
-  }
-  .tap-guide {
-    top: 86px;
-    height: 22px;
-  }
-  .contact-halo {
-    width: 112px;
-    height: 112px;
-  }
-  .iphone-rig {
-    width: 220px;
-    height: 414px;
-    margin-left: -110px;
-  }
-  .box-specs li {
+
+  .hero-grid,
+  .scenes-grid,
+  .kit-grid,
+  .faq-layout {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 32px;
   }
+
+  .hero-lead {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+
+  .hardware-stage {
+    padding: 18px;
+  }
+
+  .chapter-paper,
+  .chapter-dark {
+    padding: 56px 0;
+  }
+
+  .economy-strip {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
   .compare-table thead {
     display: none;
   }
+
   .compare-table tr {
-    display: block;
-    padding: 18px 0;
-  }
-  .chapter-paper .compare-table tr {
+    display: grid;
+    gap: 6px;
+    padding: 16px 0;
     border-bottom: 1px solid var(--ink-line);
   }
-  .chapter-dark .compare-table tr {
-    border-bottom: 1px solid var(--light-line);
-  }
-  .compare-table td {
-    display: block;
-    width: 100% !important;
-    border: 0 !important;
-    padding: 4px 0;
-  }
-  .compare-table td:nth-child(2)::before {
-    content: "Обычные приложения: ";
-    opacity: 0.65;
-  }
-  .compare-table td:nth-child(3)::before {
-    content: "Focus Block: ";
-    font-weight: 600;
-  }
-  .mobile-sticky {
-    display: block;
-  }
-  .site-footer {
-    padding-bottom: calc(92px + env(safe-area-inset-bottom));
-  }
-  .footer-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
 
-@media (max-width: 520px) {
-  .preorder-bar {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 6px;
-    gap: 6px;
+  .compare-table td {
+    width: 100% !important;
+    padding: 0;
+    border: 0;
   }
-  .preorder-input,
-  .preorder-btn {
-    flex: none;
-    width: 100%;
-    height: 44px;
+
+  .kit-list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .closing {
+    padding: 56px 0 64px;
+  }
+
+  .drawer {
+    padding: 22px 18px 32px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
   }
-}
-
-/* Subpages (/get/, /support/, /privacy/, /404.html) */
-header.top {
-  padding-top: 28px;
-  padding-bottom: 28px;
-}
-header.top img {
-  height: 22px;
-  display: block;
-}
-main.wrap,
-header.top.wrap,
-footer.wrap:not(.site-footer) {
-  max-width: 680px;
-}
-p.lead {
-  font-size: 20px;
-  color: var(--secondary);
-  margin: 0 0 32px;
-}
-.button {
-  display: inline-block;
-  background: var(--paper);
-  color: var(--obsidian);
-  text-decoration: none;
-  font-weight: 600;
-  padding: 15px 26px;
-  border-radius: 999px;
-}
-.button.off {
-  background: var(--raised);
-  color: var(--secondary);
-}
-.center {
-  text-align: center;
-}
-.mark {
-  width: 92px;
-  height: auto;
-  display: block;
-  margin: 0 auto 28px;
-}
-footer.wrap:not(.site-footer) {
-  margin-top: 72px;
-  margin-bottom: 40px;
-  padding-top: 20px;
-  border-top: 1px solid var(--hairline);
-  color: var(--tertiary);
-  font-size: 14px;
-}
-footer.wrap:not(.site-footer) a {
-  color: var(--secondary);
-  margin-right: 18px;
-}
-.small {
-  font-size: 14px;
-  color: var(--tertiary);
 }

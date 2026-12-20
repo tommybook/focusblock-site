@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /success/
+Disallow: /design/
+
+Sitemap: https://focusblock.ru/sitemap.xml

@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Focus Block — физический выключатель думскроллинга</title>
-<meta name="description" content="Физический блок и приложение для iPhone. Одно касание закрывает соцсети и лишние приложения, пока вы снова не подойдёте к блоку.">
+<meta name="description" content="Физический NFC-блок для iPhone и Android. Одно касание закрывает соцсети и лишние приложения, пока вы снова не подойдёте к блоку. 2 990 ₽, без подписок.">
 <meta name="theme-color" content="#0b0c0e">
 <meta name="apple-itunes-app" content="app-id=6819272894">
+<link rel="canonical" href="https://focusblock.ru/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Focus Block — физический выключатель думскроллинга">
-<meta property="og:description" content="Блок на холодильнике и приложение для iPhone: приложили телефон — отвлекающие приложения закрыты, пока не вернётесь к блоку. Без подписок и батареек.">
-<meta property="og:image" content="/img/block.jpg">
+<meta property="og:description" content="Приложите iPhone или Android к блоку — отвлекающие приложения закроются до следующего касания. 2 990 ₽, без подписок и батареек.">
+<meta property="og:image" content="https://focusblock.ru/img/block.jpg">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
@@ -19,360 +20,197 @@
 
 <header class="site-header wrap">
   <a class="brand" href="/" aria-label="Focus Block — главная">
-    <img src="/img/logo.svg" alt="Focus Block" width="152" height="23">
+    <img src="/img/logo.svg" alt="Focus Block" width="144" height="22">
   </a>
   <nav class="header-nav" aria-label="Навигация">
-    <a href="#why">Сравнение</a>
-    <a href="#pricing">Без подписок</a>
-    <a href="#box">Комплект</a>
+    <a href="#why">Принцип</a>
+    <a href="#scenes">В&nbsp;интерьере</a>
+    <a href="#kit">Комплект</a>
     <a href="#faq">Вопросы</a>
-    <a href="https://apps.apple.com/app/id6819272894" target="_blank" rel="noopener">App Store</a>
+    <a href="/get/">Приложение</a>
   </nav>
-  <a href="#order" class="header-cta">Предзаказ</a>
+  <button type="button" class="header-cta num" data-open-checkout>Купить · 2&nbsp;990&nbsp;₽</button>
 </header>
 
 <main>
-  <!-- Compact Single-Screen Hero: Left copy + preorder bar, Right vertical Focus Block + upright iPhone 16 Pro -->
-  <section class="hero" id="hero" aria-labelledby="hero-title">
+  <!-- 1. Hero: Obsidian + White Disk -->
+  <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
-      <div class="hero-copy">
+      <div>
         <div class="hero-status">
           <span class="hero-status-dot" aria-hidden="true"></span>
-          <span>Первый тираж — 100 штук, скоро на&nbsp;Ozon</span>
+          <span>Первая партия в&nbsp;наличии</span>
         </div>
-        <h1 id="hero-title">Выключатель думскроллинга</h1>
-        <p class="hero-lead">Приложите iPhone к&nbsp;блоку на&nbsp;холодильнике — соцсети и&nbsp;лишние приложения закрыты. Вернуть их можно, только встав с&nbsp;дивана и&nbsp;подойдя к&nbsp;блоку ещё раз.</p>
+        <h1 id="hero-title">Оставьте место для&nbsp;важного</h1>
+        <p class="hero-lead">Приложите iPhone или Android к&nbsp;Focus Block&nbsp;— соцсети и&nbsp;лишние приложения закроются. Вернуть их можно, только встав и&nbsp;подойдя к&nbsp;блоку ещё раз.</p>
 
-        <div class="preorder-block" id="order">
-          <form class="preorder-form" onsubmit="handlePreorder(event, this)">
-            <div class="preorder-bar">
-              <label for="hero-contact" class="sr-only">Telegram или электронная почта</label>
-              <input id="hero-contact" type="text" name="contact" class="preorder-input" placeholder="Telegram @username или почта" required autocomplete="email" spellcheck="false" enterkeyhint="send">
-              <button type="submit" class="preorder-btn">Получить −20%</button>
-            </div>
-            <label class="consent-row">
-              <input type="checkbox" name="consent" required>
-              <span>Соглашаюсь с&nbsp;<a href="/privacy/">политикой конфиденциальности</a> и&nbsp;на&nbsp;одно уведомление о&nbsp;старте продаж</span>
-            </label>
-            <div class="form-success" role="status" aria-live="polite">
-              Контакт записан. Мы&nbsp;пришлём закрытую ссылку на&nbsp;Ozon со&nbsp;скидкой 20% за&nbsp;сутки до&nbsp;старта.
-            </div>
-          </form>
+        <div class="buy-row">
+          <button type="button" class="btn-primary" data-open-checkout>Купить Focus Block</button>
+          <span class="hero-price num">2&nbsp;990&nbsp;₽</span>
         </div>
-
-        <div class="hero-meta">
-          <span>Без подписок, батареек и&nbsp;зарядки — для iPhone на&nbsp;iOS 17 и&nbsp;новее · <a href="https://apps.apple.com/app/id6819272894" target="_blank" rel="noopener">Приложение в&nbsp;App&nbsp;Store</a></span>
-        </div>
-
-        <div class="hero-scroll-cue" id="heroScrollCue">
-          <span class="scroll-indicator" aria-hidden="true"></span>
-          <span id="heroScrollText">Прокрутите или нажмите на&nbsp;iPhone — посмотрите, как он прикладывается к&nbsp;блоку</span>
-        </div>
+        <p class="hero-meta">Бесплатная доставка по&nbsp;РФ&nbsp;· для iPhone и&nbsp;Android&nbsp;· без подписок и&nbsp;батареек · <a href="/get/">приложение</a></p>
       </div>
 
-      <!-- Right Vertical Hardware Stage: Focus Block above, upright Dark Titanium iPhone directly below -->
-      <div class="hero-visual" id="heroVisual" onclick="manualToggleLock()" aria-label="Focus Block и тёмный iPhone: при прокрутке телефон поднимается к блоку и отвлекающие приложения блокируются">
-        <div class="hero-ambient" aria-hidden="true"></div>
-        <div class="hero-orbit hero-orbit-1" aria-hidden="true"></div>
-        <div class="hero-orbit hero-orbit-2" aria-hidden="true"></div>
-
-        <div class="hero-block">
-          <img class="hero-block-img" src="/img/block.jpg" width="1080" height="760" fetchpriority="high" alt="Focus Block — компактный графитовый блок со светлой круглой вставкой">
+      <div class="hardware-stage" id="hardwareStage">
+        <div class="stage-photo">
+          <img src="/img/block.jpg" width="1080" height="760" fetchpriority="high" alt="Focus Block — матовый графитовый корпус со светлой круглой вставкой">
         </div>
-
-        <div class="tap-guide" aria-hidden="true"></div>
-        <div class="contact-halo" aria-hidden="true"></div>
-        <div class="contact-wave" aria-hidden="true"></div>
-        <div class="contact-wave contact-wave-2" aria-hidden="true"></div>
-
-        <div class="iphone-rig" id="iphoneRig">
-          <div class="iphone-chassis">
-            <span class="hw-btn hw-action" aria-hidden="true"></span>
-            <span class="hw-btn hw-vol-up" aria-hidden="true"></span>
-            <span class="hw-btn hw-vol-down" aria-hidden="true"></span>
-            <span class="hw-btn hw-power" aria-hidden="true"></span>
-            <span class="hw-btn hw-cam-ctrl" aria-hidden="true"></span>
-            <span class="hw-antenna hw-ant-tl" aria-hidden="true"></span>
-            <span class="hw-antenna hw-ant-tr" aria-hidden="true"></span>
-            <span class="hw-antenna hw-ant-bl" aria-hidden="true"></span>
-            <span class="hw-antenna hw-ant-br" aria-hidden="true"></span>
-            <div class="iphone-contact-rim" aria-hidden="true"></div>
-
-            <div class="iphone-bezel">
-              <div class="iphone-speaker" aria-hidden="true"></div>
-              <div class="iphone-oled">
-                <div class="iphone-wallpaper" aria-hidden="true"></div>
-                <div class="iphone-glass-sheen" aria-hidden="true"></div>
-
-                <!-- Status Bar + Compact Expanding Dynamic Island -->
-                <div class="ios-top">
-                  <span class="ios-time num">9:41</span>
-                  <div class="dynamic-island" aria-hidden="true">
-                    <span class="island-label">
-                      <span class="island-switch"></span>
-                      <span>Фокус</span>
-                    </span>
-                    <span class="island-sensors">
-                      <span class="island-ir"></span>
-                      <span class="island-lens"></span>
-                    </span>
-                  </div>
-                  <div class="ios-indicators" aria-hidden="true">
-                    <svg width="12" height="8" viewBox="0 0 16 11">
-                      <rect x="0" y="7" width="2.6" height="4" rx="0.8"/>
-                      <rect x="4" y="5" width="2.6" height="6" rx="0.8"/>
-                      <rect x="8" y="2.5" width="2.6" height="8.5" rx="0.8"/>
-                      <rect x="12" y="0" width="2.6" height="11" rx="0.8"/>
-                    </svg>
-                    <svg width="17" height="8" viewBox="0 0 24 12">
-                      <rect x="0.75" y="0.75" width="19.5" height="10.5" rx="3" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
-                      <rect x="2.5" y="2.5" width="14.5" height="7" rx="1.6" fill="#ffffff"/>
-                      <path d="M22 4.2v3.6a1.4 1.4 0 0 0 0-3.6z" fill="rgba(255,255,255,0.45)"/>
-                    </svg>
-                  </div>
-                </div>
-
-                <!-- Focus Block Native Widget -->
-                <div class="fb-widget">
-                  <div class="fb-widget-left">
-                    <span class="fb-widget-title">Focus Block</span>
-                    <span class="fb-widget-sub" id="widgetStatus">6 приложений открыто</span>
-                  </div>
-                  <div class="fb-toggle" aria-hidden="true">
-                    <div class="fb-toggle-knob"></div>
-                  </div>
-                </div>
-
-                <!-- Realistic 4-col iOS Home Screen Grid -->
-                <div class="ios-grid">
-                  <!-- Row 1: Distracting Apps (Lock on touch) -->
-                  <div class="ios-app is-distracting">
-                    <div class="ios-icon ic-ig">
-                      <span class="ios-badge num">14</span>
-                      <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-2.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/></svg>
-                      <span class="ios-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5-4-4V4h8v3.5l-4 4z"/></svg></span>
-                    </div>
-                    <span class="ios-label">Instagram</span>
-                  </div>
-
-                  <div class="ios-app is-distracting">
-                    <div class="ios-icon ic-yt">
-                      <span class="ios-badge num">3</span>
-                      <svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.2V8.8L15.4 12 10 15.2z"/></svg>
-                      <span class="ios-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5-4-4V4h8v3.5l-4 4z"/></svg></span>
-                    </div>
-                    <span class="ios-label">YouTube</span>
-                  </div>
-
-                  <div class="ios-app is-distracting">
-                    <div class="ios-icon ic-tg">
-                      <span class="ios-badge num">28</span>
-                      <svg viewBox="0 0 24 24"><path d="M20.7 4.6 3.5 11.2c-1.2.5-1.2 1.1-.2 1.4l4.4 1.4 10.2-6.4c.5-.3.9-.1.5.2l-8.2 7.4-.3 4.5c.4 0 .6-.2.9-.4l2.2-2.1 4.5 3.3c.8.5 1.4.2 1.6-.8l2.9-13.8c.3-1.2-.5-1.7-1.3-1.3z"/></svg>
-                      <span class="ios-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5-4-4V4h8v3.5l-4 4z"/></svg></span>
-                    </div>
-                    <span class="ios-label">Telegram</span>
-                  </div>
-
-                  <div class="ios-app is-distracting">
-                    <div class="ios-icon ic-tt">
-                      <span class="ios-badge num">9</span>
-                      <svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.2 4.2 0 0 1 15.5 3h-3v12.4a2.5 2.5 0 1 1-1.8-2.4V9.9a5.5 5.5 0 1 0 4.8 5.5V9.1a7.1 7.1 0 0 0 4 1.3V7.4a4.2 4.2 0 0 1-2.9-1.6z"/></svg>
-                      <span class="ios-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5-4-4V4h8v3.5l-4 4z"/></svg></span>
-                    </div>
-                    <span class="ios-label">TikTok</span>
-                  </div>
-
-                  <!-- Row 2: 2 Distracting + 2 Essential (Notes & Calendar stay open) -->
-                  <div class="ios-app is-distracting">
-                    <div class="ios-icon ic-x">
-                      <svg viewBox="0 0 24 24"><path d="M18.2 3h2.9l-6.4 7.3L22 21h-5.8l-4.6-6-5.2 6H3.5l6.8-7.8L2.5 3h6l4.1 5.4L18.2 3zm-1 16.2h1.6L7.4 4.7H5.7l11.5 14.5z"/></svg>
-                      <span class="ios-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5-4-4V4h8v3.5l-4 4z"/></svg></span>
-                    </div>
-                    <span class="ios-label">Лента</span>
-                  </div>
-
-                  <div class="ios-app is-distracting">
-                    <div class="ios-icon ic-games">
-                      <svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4-3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
-                      <span class="ios-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5-4-4V4h8v3.5l-4 4z"/></svg></span>
-                    </div>
-                    <span class="ios-label">Игры</span>
-                  </div>
-
-                  <div class="ios-app">
-                    <div class="ios-icon ic-notes">
-                      <div class="ic-notes-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-                    </div>
-                    <span class="ios-label">Заметки</span>
-                  </div>
-
-                  <div class="ios-app">
-                    <div class="ios-icon ic-cal num">
-                      <span class="ic-cal-day">ПН</span>
-                      <span class="ic-cal-num">25</span>
-                    </div>
-                    <span class="ios-label">Календарь</span>
-                  </div>
-                </div>
-
-                <!-- Focus Block Real Shield Toast (appears when locked) -->
-                <div class="ios-lock-toast" aria-hidden="true">
-                  <img src="/img/mark.svg" alt="" class="toast-mark" width="22" height="13">
-                  <div class="toast-text">
-                    <strong>Заблокировано</strong>
-                    <span>Откроется у Focus Block</span>
-                  </div>
-                </div>
-
-                <!-- Essential iOS 18 Dock (Always Unlocked) -->
-                <div>
-                  <div class="ios-dock">
-                    <div class="ios-icon ic-phone" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M18.9 15.6c-1.1 0-2.2-.2-3.2-.5-.4-.1-.9 0-1.2.3l-1.9 1.9c-2.6-1.3-4.7-3.4-6-6l1.9-1.9c.3-.3.4-.8.3-1.2-.3-1-.5-2.1-.5-3.2 0-.6-.5-1.1-1.1-1.1H4.4C3.8 3.9 3 4.3 3 5c0 8.8 7.2 16 16 16 .7 0 1.1-.8 1.1-1.4v-2.8c0-.7-.5-1.2-1.2-1.2z"/></svg>
-                    </div>
-                    <div class="ios-icon ic-maps" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M12 2L4.5 20.3l.7.7L12 18l6.8 3 .7-.7L12 2z"/></svg>
-                    </div>
-                    <div class="ios-icon ic-msg" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.8 2 11.4c0 2.5 1.3 4.8 3.4 6.3-.2 1.3-.9 2.6-1.6 3.3 1.7-.1 3.5-.7 4.9-1.6 1 .3 2.1.5 3.3.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>
-                    </div>
-                    <div class="ios-icon ic-bank" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm2 2v2h12V8H6zm0 5v3h5v-3H6z"/></svg>
-                    </div>
-                  </div>
-                  <div class="ios-home-bar" aria-hidden="true"></div>
-                </div>
-              </div>
+        <div class="stage-demo">
+          <div class="stage-demo-top">
+            <div>
+              <strong class="stage-demo-title" id="demoTitle">Свободный режим</strong>
+              <span class="stage-demo-sub" id="demoSub">Все приложения открыты. Нажмите, чтобы проверить касание.</span>
             </div>
+            <button type="button" class="stage-toggle-btn" id="demoToggle">Приложить телефон</button>
+          </div>
+          <div class="stage-apps" aria-label="Пример приложений">
+            <span class="app-chip is-distracting">Instagram</span>
+            <span class="app-chip is-distracting">YouTube</span>
+            <span class="app-chip is-distracting">Telegram</span>
+            <span class="app-chip is-distracting">TikTok</span>
+            <span class="app-chip is-essential">Звонки</span>
+            <span class="app-chip is-essential">Банки</span>
+            <span class="app-chip is-essential">Карты</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Chapter: Why Focus Block is better than regular apps (Warm Paper) -->
+  <!-- 2. Why physical switch works (Warm Paper) -->
   <section class="chapter-paper" id="why" aria-labelledby="why-title">
     <div class="wrap">
-      <div class="table-head">
-        <h2 id="why-title">Почему Focus Block лучше обычных приложений</h2>
-        <p>Когда запрет и&nbsp;искушение живут на&nbsp;одном экране, привычка всегда побеждает за&nbsp;две секунды.</p>
+      <div class="section-head">
+        <h2 id="why-title">Почему приложения на&nbsp;экране не&nbsp;работают</h2>
+        <p>Когда запрет и&nbsp;искушение живут на&nbsp;одном стекле, палец автоматически жмёт «Игнорировать 15&nbsp;минут».</p>
       </div>
 
       <table class="compare-table">
         <thead>
           <tr>
-            <th>Что происходит</th>
-            <th>Обычные приложения и&nbsp;таймеры</th>
-            <th class="col-focusblock">Focus Block</th>
+            <th>Ситуация</th>
+            <th>Обычные таймеры и&nbsp;блокировщики</th>
+            <th>Focus Block</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Когда тянет полистать</td>
-            <td>Палец машинально жмёт «Игнорировать 15&nbsp;минут», не&nbsp;вставая с&nbsp;дивана</td>
-            <td>Нужно встать и&nbsp;подойти к&nbsp;блоку в&nbsp;другой комнате — импульс проходит по&nbsp;пути</td>
+            <td>Потянуло полистать</td>
+            <td>Лимит снимается за&nbsp;два нажатия, не&nbsp;вставая с&nbsp;дивана</td>
+            <td>Нужно встать и&nbsp;дойти до&nbsp;блока в&nbsp;другой комнате&nbsp;— импульс проходит по&nbsp;пути</td>
           </tr>
           <tr>
             <td>Сила воли</td>
-            <td>Приходится каждый раз уговаривать себя закрыть ленту</td>
-            <td>Привычка тянуться к&nbsp;экрану обрывается физическим барьером</td>
+            <td>Каждый вечер приходится договариваться с&nbsp;собой</td>
+            <td>Привычка обрывается физическим барьером без лишних решений</td>
           </tr>
           <tr>
-            <td>Обход ограничения</td>
-            <td>Легко отключить или продлить лимит за&nbsp;два нажатия в&nbsp;телефоне</td>
-            <td>Выключатель вынесен наружу — случайно не&nbsp;нажмёшь</td>
-          </tr>
-          <tr>
-            <td>Срочные дела</td>
+            <td>Важные дела</td>
             <td>Либо постоянные поблажки, либо неудобный полный запрет</td>
-            <td>Звонки, карты и&nbsp;банки работают; на&nbsp;форс-мажор есть экстренная разблокировка</td>
+            <td>Звонки, банки, такси и&nbsp;карты работают всегда; на&nbsp;форс-мажор есть экстренная разблокировка</td>
           </tr>
         </tbody>
       </table>
+
+      <div class="economy-strip">
+        <div>
+          <strong class="num">0&nbsp;₽ подписок</strong>
+          <span>Покупаете один раз. Приложения-блокировщики берут 3&nbsp;000–7&nbsp;000&nbsp;₽ каждый год.</span>
+        </div>
+        <div>
+          <strong class="num">0 батареек</strong>
+          <span>Пассивная NFC-метка внутри корпуса не&nbsp;разряжается и&nbsp;не&nbsp;требует проводов.</span>
+        </div>
+        <div>
+          <strong>Без аккаунтов</strong>
+          <span>Список приложений и&nbsp;статистика хранятся только на&nbsp;вашем телефоне.</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Chapter: Bought once and no subscriptions (Obsidian) -->
-  <section class="chapter-dark" id="pricing" aria-labelledby="pricing-title">
+  <!-- 3. Real spaces (Obsidian) -->
+  <section class="chapter-dark" id="scenes" aria-labelledby="scenes-title">
     <div class="wrap">
-      <div class="table-head">
-        <h2 id="pricing-title">Купили один раз и&nbsp;никаких подписок</h2>
-        <p>Приложения для фокуса берут регулярную плату за&nbsp;кнопку, которую легко отключить с&nbsp;дивана.</p>
+      <div class="section-head">
+        <h2 id="scenes-title">Вещь, которую не&nbsp;хочется прятать</h2>
+        <p>Матовый графитовый корпус со&nbsp;встроенными магнитами. Держится на&nbsp;холодильнике, а&nbsp;со&nbsp;стальной пластиной из&nbsp;комплекта&nbsp;— на&nbsp;любой стене или тумбочке.</p>
       </div>
 
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>Параметр</th>
-            <th>Приложения по&nbsp;подписке</th>
-            <th class="col-focusblock">Focus Block</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Стоимость</td>
-            <td class="num">3&nbsp;000–7&nbsp;000&nbsp;₽ каждый год</td>
-            <td class="col-focusblock num">0&nbsp;₽ подписок навсегда</td>
-          </tr>
-          <tr>
-            <td>Зарядка и&nbsp;уход</td>
-            <td>Зависит от&nbsp;аккаунта и&nbsp;оплаты</td>
-            <td>Без батареек и&nbsp;проводов — работает всегда</td>
-          </tr>
-          <tr>
-            <td>Приватность</td>
-            <td>Регистрация и&nbsp;статистика на&nbsp;серверах</td>
-            <td>Никаких аккаунтов, всё хранится только на&nbsp;iPhone</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="scenes-grid">
+        <figure class="scene-item">
+          <div class="scene-frame">
+            <img src="/img/bedside.jpg" width="1200" height="1500" loading="lazy" alt="Focus Block на прикроватной тумбочке рядом с книгой">
+          </div>
+          <figcaption>
+            <strong>Вечером без ленты перед сном</strong>
+            <span>Оставьте блок на&nbsp;кухне или у&nbsp;двери, коснитесь телефоном и&nbsp;ложитесь спать без соцсетей.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="scene-item scene-item--tall">
+          <div class="scene-frame">
+            <img src="/img/wall.jpg" width="1200" height="1500" loading="lazy" alt="Focus Block на стене рядом с обычным выключателем света">
+          </div>
+          <figcaption>
+            <strong>Рядом с&nbsp;обычным выключателем</strong>
+            <span>Стальная пластина 3M крепится на&nbsp;стену, шкаф или рабочий стол за&nbsp;секунду.</span>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <!-- Chapter: In The Box (Obsidian — borderless Focus Block photo) -->
-  <section class="chapter-dark" id="box" aria-labelledby="box-title">
-    <div class="wrap box-grid">
-      <div class="box-media">
-        <img src="/img/block.jpg" width="1080" height="760" loading="lazy" alt="Focus Block — графитовый блок в комплекте со стальной пластиной">
+  <!-- 4. In The Box + iOS & Android (Warm Paper) -->
+  <section class="chapter-paper" id="kit" aria-labelledby="kit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="kit-title">Что в&nbsp;коробке</h2>
+        <p>Всё готово к&nbsp;работе сразу после распаковки&nbsp;— без настройки серверов и&nbsp;подписок.</p>
       </div>
 
-      <div class="box-copy">
-        <h2 id="box-title">Вещь, которую не&nbsp;хочется прятать</h2>
-        <p>Матовый графитовый корпус со&nbsp;встроенным магнитным креплением. Повесьте на&nbsp;холодильник или на&nbsp;любую стену в&nbsp;прихожей.</p>
+      <div class="kit-grid">
+        <div class="kit-media">
+          <img src="/img/block.jpg" width="1080" height="760" loading="lazy" alt="Focus Block крупным планом">
+        </div>
 
-        <ul class="box-specs">
+        <ul class="kit-list">
           <li>
             <strong>Focus Block</strong>
-            <span>Компактный пассивный блок без батареек и&nbsp;зарядки</span>
+            <span class="num">Корпус 62 × 36&nbsp;мм, матовый графит, встроенные неодимовые магниты и&nbsp;защищённая NFC-метка.</span>
           </li>
           <li>
             <strong>Стальная пластина 3M</strong>
-            <span>Крепится на&nbsp;дерево, стену или шкаф, если холодильник не&nbsp;магнитится</span>
+            <span>Тонкая пластина Ø40&nbsp;мм на&nbsp;клейкой основе&nbsp;— для стен, шкафа или встроенного холодильника.</span>
           </li>
           <li>
-            <strong>Приложение для iPhone</strong>
-            <span>Бесплатное, для iOS 17 и&nbsp;новее, без рекламы и&nbsp;подписок — <a href="https://apps.apple.com/app/id6819272894" target="_blank" rel="noopener">скачать в&nbsp;App&nbsp;Store</a></span>
+            <strong>Карточка-инструкция</strong>
+            <span>Краткая памятка и&nbsp;QR-код для быстрой установки приложения.</span>
           </li>
           <li>
-            <strong>На&nbsp;срочный случай</strong>
-            <span>Экстренная разблокировка прямо в&nbsp;телефоне: удержание 3&nbsp;секунды, до&nbsp;3&nbsp;раз за&nbsp;4&nbsp;недели</span>
+            <strong>iPhone и&nbsp;Android</strong>
+            <span>Бесплатное приложение: iPhone (iOS&nbsp;17+ в&nbsp;<a href="https://apps.apple.com/app/id6819272894" target="_blank" rel="noopener">App&nbsp;Store</a>) и&nbsp;Android (8.0+ с&nbsp;NFC&nbsp;— <a href="/get/">официальный APK</a>).</span>
+          </li>
+          <li>
+            <strong>Экстренный выход</strong>
+            <span>На&nbsp;срочный случай в&nbsp;приложении есть разблокировка удержанием 3&nbsp;секунды&nbsp;— до&nbsp;3&nbsp;раз за&nbsp;4&nbsp;недели.</span>
           </li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- Chapter: FAQ (Warm Paper) -->
-  <section class="chapter-paper" id="faq" aria-labelledby="faq-title">
+  <!-- 5. FAQ (Obsidian) -->
+  <section class="chapter-dark" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq-layout">
-      <div class="faq-side">
+      <div class="section-head" style="margin-bottom:0">
         <h2 id="faq-title">Частые вопросы</h2>
-        <p>Коротко о&nbsp;том, что обычно спрашивают перед покупкой.</p>
+        <p>Коротко о&nbsp;том, что обычно уточняют перед покупкой.</p>
       </div>
 
       <div class="faq-list">
         <details class="faq-entry" open>
-          <summary class="faq-trigger">
+          <summary>
             <span>Что делать, если срочно нужен телефон, а&nbsp;блок далеко?</span>
             <span class="faq-plus" aria-hidden="true"></span>
           </summary>
@@ -382,263 +220,292 @@
         </details>
 
         <details class="faq-entry">
-          <summary class="faq-trigger">
+          <summary>
             <span>Будут&nbsp;ли работать звонки, такси и&nbsp;банки?</span>
             <span class="faq-plus" aria-hidden="true"></span>
           </summary>
           <div class="faq-body">
-            <p>Да. Вы сами выбираете, что ставить на&nbsp;паузу. Связь, сообщения, навигатор, банковские и&nbsp;рабочие приложения продолжают работать без ограничений.</p>
+            <p>Да. Вы сами выбираете список отвлекающих приложений. Связь, навигатор, банки и&nbsp;рабочие сервисы остаются открытыми.</p>
           </div>
         </details>
 
         <details class="faq-entry">
-          <summary class="faq-trigger">
-            <span>Подойдёт&nbsp;ли мой iPhone?</span>
+          <summary>
+            <span>Подойдёт&nbsp;ли мой телефон?</span>
             <span class="faq-plus" aria-hidden="true"></span>
           </summary>
           <div class="faq-body">
-            <p>Подойдёт любой iPhone с&nbsp;iOS 17 или новее: от&nbsp;iPhone XS, XR и&nbsp;SE 2-го поколения до&nbsp;самых новых моделей.</p>
+            <p>Подойдёт любой iPhone с&nbsp;iOS&nbsp;17 и&nbsp;новее (от&nbsp;XS, XR и&nbsp;SE 2-го поколения) или смартфон Android&nbsp;8.0 и&nbsp;новее с&nbsp;модулем NFC.</p>
           </div>
         </details>
 
         <details class="faq-entry">
-          <summary class="faq-trigger">
+          <summary>
             <span>Куда крепить блок, если холодильник встроенный?</span>
             <span class="faq-plus" aria-hidden="true"></span>
           </summary>
           <div class="faq-body">
-            <p>В&nbsp;коробке лежит тонкая стальная пластина со&nbsp;скотчем 3M. Приклейте её на&nbsp;стену, дверцу шкафа или в&nbsp;прихожей — блок надёжно держится на&nbsp;ней.</p>
+            <p>В&nbsp;коробке лежит стальная пластина со&nbsp;скотчем 3M. Приклейте её на&nbsp;стену, дверцу шкафа или у&nbsp;выключателя в&nbsp;прихожей&nbsp;— блок надёжно примагнитится.</p>
           </div>
         </details>
 
         <details class="faq-entry">
-          <summary class="faq-trigger">
-            <span>Нужно&nbsp;ли заряжать блок или менять батарейки?</span>
+          <summary>
+            <span>Как устроена доставка и&nbsp;возврат?</span>
             <span class="faq-plus" aria-hidden="true"></span>
           </summary>
           <div class="faq-body">
-            <p>Нет. Внутри нет аккумулятора — блок полностью пассивный и&nbsp;не&nbsp;требует подзарядки.</p>
+            <p>Доставка по&nbsp;России до&nbsp;пункта выдачи (Яндекс Доставка или СДЭК) уже включена в&nbsp;цену. Отправляем в&nbsp;течение 1–3&nbsp;рабочих дней и&nbsp;присылаем трек-номер. Вернуть неиспользованный товар можно в&nbsp;течение 7&nbsp;дней после получения.</p>
           </div>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- Closing Pre-order (Obsidian) -->
-  <section class="closing-section" aria-labelledby="closing-title">
-    <div class="closing-ring" aria-hidden="true"></div>
+  <!-- 6. Closing Purchase Band -->
+  <section class="closing" aria-labelledby="closing-title">
     <div class="wrap closing-inner">
-      <img src="/img/mark.svg" alt="" class="closing-mark" width="34" height="20" aria-hidden="true">
-      <h2 id="closing-title">Оставьте место для важного</h2>
-      <p>Первый тираж — 100&nbsp;штук. Оставьте контакт, чтобы за&nbsp;сутки до&nbsp;старта получить закрытую ссылку на&nbsp;Ozon со&nbsp;скидкой 20%.</p>
-
-      <div class="preorder-block closing-form-wrap">
-        <form class="preorder-form" onsubmit="handlePreorder(event, this)">
-          <div class="preorder-bar">
-            <label for="closing-contact" class="sr-only">Telegram или электронная почта</label>
-            <input id="closing-contact" type="text" name="contact" class="preorder-input" placeholder="Telegram @username или почта" required autocomplete="email" spellcheck="false" enterkeyhint="send">
-            <button type="submit" class="preorder-btn">Получить −20%</button>
-          </div>
-          <label class="consent-row">
-            <input type="checkbox" name="consent" required>
-            <span>Соглашаюсь с&nbsp;<a href="/privacy/">политикой конфиденциальности</a> и&nbsp;на&nbsp;одно уведомление о&nbsp;старте продаж</span>
-          </label>
-          <div class="form-success" role="status" aria-live="polite">
-            Контакт записан. Мы&nbsp;пришлём закрытую ссылку на&nbsp;Ozon со&nbsp;скидкой 20% за&nbsp;сутки до&nbsp;старта.
-          </div>
-        </form>
+      <div class="closing-copy">
+        <h2 id="closing-title">Верните себе тишину</h2>
+        <p>Один физический блок для iPhone и&nbsp;Android. Без подписок, аккаунтов и&nbsp;зарядки.</p>
+      </div>
+      <div class="closing-action">
+        <div class="buy-row" style="margin-bottom:0">
+          <button type="button" class="btn-primary" data-open-checkout>Купить Focus Block</button>
+          <span class="hero-price num">2&nbsp;990&nbsp;₽</span>
+        </div>
+        <p class="hero-meta">Бесплатная доставка по&nbsp;РФ&nbsp;· оплата картой или СБП</p>
       </div>
     </div>
   </section>
 </main>
 
-<div class="mobile-sticky" id="mobileSticky">
-  <div class="mobile-sticky-inner">
-    <div class="mobile-sticky-title">Focus Block — скидка 20%</div>
-    <a href="#order" class="mobile-sticky-cta">Предзаказ</a>
-  </div>
-</div>
-
 <footer class="site-footer wrap">
   <div class="footer-row">
     <a class="brand" href="/" aria-label="Focus Block">
-      <img src="/img/mark.svg" alt="Focus Block" class="brand-mark" width="26" height="15">
+      <img src="/img/mark.svg" alt="Focus Block" width="26" height="15">
     </a>
     <div class="footer-links">
-      <a href="https://apps.apple.com/app/id6819272894" target="_blank" rel="noopener">App Store</a>
-      <a href="/get/">Скачать</a>
+      <a href="/get/">Скачать приложение</a>
       <a href="/support/">Поддержка</a>
+      <a href="/offer/">Оферта</a>
       <a href="/privacy/">Конфиденциальность</a>
+      <a href="/consent/">Согласие ПДн</a>
       <a href="mailto:focusblock@yandex.ru">focusblock@yandex.ru</a>
     </div>
     <span>© 2026 Focus Block</span>
   </div>
+  <div class="footer-legal">
+    <span>ИП Баранов Владислав Павлович · ИНН 470409476468</span>
+    <span>Электронный чек приходит на&nbsp;почту после оплаты</span>
+  </div>
 </footer>
 
+<!-- Slide-Over Checkout Drawer -->
+<div class="drawer-backdrop" id="checkoutBackdrop" hidden>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="drawer-head">
+      <h2 id="checkoutTitle">Оформление заказа</h2>
+      <button type="button" class="drawer-close" id="closeCheckout" aria-label="Закрыть">×</button>
+    </div>
+
+    <div class="drawer-summary">
+      <div>
+        <strong>Focus Block</strong>
+        <span>Бесплатная доставка по&nbsp;РФ · iOS и&nbsp;Android</span>
+      </div>
+      <div class="qty-control" aria-label="Количество">
+        <button type="button" id="qtyMinus" aria-label="Уменьшить">−</button>
+        <span class="num" id="qtyValue">1</span>
+        <button type="button" id="qtyPlus" aria-label="Увеличить">+</button>
+      </div>
+    </div>
+
+    <form class="checkout-form" id="checkoutForm">
+      <div class="hp-field" aria-hidden="true">
+        <label for="website">Website</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="orderName">Имя и&nbsp;фамилия (для получения в&nbsp;ПВЗ)</label>
+        <input id="orderName" name="full_name" type="text" required autocomplete="name" placeholder="Иван Петров">
+      </div>
+
+      <div class="field">
+        <label for="orderPhone">Телефон</label>
+        <input id="orderPhone" name="phone" type="tel" required autocomplete="tel" placeholder="+7 999 000-00-00">
+      </div>
+
+      <div class="field">
+        <label for="orderEmail">Электронная почта (для чека и&nbsp;трек-номера)</label>
+        <input id="orderEmail" name="email" type="email" required autocomplete="email" placeholder="name@example.ru">
+      </div>
+
+      <div class="field">
+        <label for="orderDelivery">Служба доставки до&nbsp;ПВЗ</label>
+        <select id="orderDelivery" name="delivery_service">
+          <option value="yandex">Яндекс Доставка (до ПВЗ)</option>
+          <option value="cdek">СДЭК (до ПВЗ)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="orderPvz">Город и&nbsp;удобный адрес ПВЗ</label>
+        <input id="orderPvz" name="pvz_address" type="text" required placeholder="Москва, ул. Покровка, 20">
+      </div>
+
+      <div class="field">
+        <label for="orderPromo">Промокод (если есть)</label>
+        <input id="orderPromo" name="promo_code" type="text" autocomplete="off" placeholder="Необязательно">
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" name="accept_offer" required>
+        <span>Принимаю условия <a href="/offer/" target="_blank" rel="noopener">публичной оферты</a></span>
+      </label>
+
+      <label class="check-row">
+        <input type="checkbox" name="accept_pd" required>
+        <span>Даю <a href="/consent/" target="_blank" rel="noopener">согласие на&nbsp;обработку персональных данных</a> в&nbsp;соответствии с&nbsp;<a href="/privacy/" target="_blank" rel="noopener">политикой конфиденциальности</a></span>
+      </label>
+
+      <div class="drawer-total">
+        <span>Итого с&nbsp;бесплатной доставкой</span>
+        <strong class="num" id="orderTotal">2&nbsp;990&nbsp;₽</strong>
+      </div>
+
+      <button type="submit" class="btn-primary" id="checkoutSubmit" style="width:100%">Перейти к&nbsp;оплате</button>
+
+      <div class="checkout-status" id="checkoutStatus" role="status" aria-live="polite" hidden></div>
+    </form>
+  </div>
+</div>
+
 <script>
-  // Vertical Hero Scroll-Driven Animation: Upright iPhone glides straight up to touch Focus Block
+  // Interactive Focus Block toggle demo
   (() => {
-    const hero = document.getElementById("hero");
-    const visual = document.getElementById("heroVisual");
-    const rig = document.getElementById("iphoneRig");
-    const widgetStatus = document.getElementById("widgetStatus");
-    const scrollText = document.getElementById("heroScrollText");
-    if (!hero || !visual || !rig) return;
+    const stage = document.getElementById("hardwareStage");
+    const btn = document.getElementById("demoToggle");
+    const title = document.getElementById("demoTitle");
+    const sub = document.getElementById("demoSub");
+    if (!stage || !btn) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let locked = false;
-    let manualOverride = null;
-    let raf = 0;
+    btn.addEventListener("click", () => {
+      locked = !locked;
+      stage.classList.toggle("is-locked", locked);
+      btn.textContent = locked ? "Снять блокировку" : "Приложить телефон";
+      title.textContent = locked ? "Фокус включён" : "Свободный режим";
+      sub.textContent = locked
+        ? "Соцсети закрыты до следующего касания блока. Звонки и банки работают."
+        : "Все приложения открыты. Нажмите, чтобы проверить касание.";
+    });
+  })();
 
-    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-    const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  // Slide-over checkout drawer
+  (() => {
+    const UNIT_PRICE = 2990;
+    const CHECKOUT_API_URL = "https://api.focusblock.ru/api/orders";
 
-    const setLockedState = (next, triggerPulse) => {
-      if (next === locked) return;
-      locked = next;
-      hero.classList.toggle("is-locked", locked);
-      if (widgetStatus) {
-        widgetStatus.textContent = locked ? "6 приложений на паузе" : "6 приложений открыто";
-      }
-      if (scrollText) {
-        scrollText.textContent = locked
-          ? "Фокус включён — соцсети и лишние приложения закрыты до следующего касания"
-          : "Прокрутите или нажмите на iPhone — посмотрите, как он прикладывается к блоку";
-      }
-      if (locked && triggerPulse) {
-        visual.classList.remove("pulse-active");
-        void visual.offsetWidth;
-        visual.classList.add("pulse-active");
-      }
+    const backdrop = document.getElementById("checkoutBackdrop");
+    const closeBtn = document.getElementById("closeCheckout");
+    const form = document.getElementById("checkoutForm");
+    const qtyValue = document.getElementById("qtyValue");
+    const orderTotal = document.getElementById("orderTotal");
+    const submitBtn = document.getElementById("checkoutSubmit");
+    const statusBox = document.getElementById("checkoutStatus");
+    if (!backdrop || !form) return;
+
+    let qty = 1;
+
+    const formatRub = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0₽";
+    const syncTotal = () => {
+      qtyValue.textContent = String(qty);
+      orderTotal.textContent = formatRub(qty * UNIT_PRICE);
     };
 
-    if (reduced) {
-      setLockedState(true, false);
-      return;
+    const openDrawer = () => {
+      backdrop.hidden = false;
+      document.body.style.overflow = "hidden";
+      const firstInput = form.querySelector("input[name='full_name']");
+      if (firstInput) firstInput.focus();
+    };
+
+    const closeDrawer = () => {
+      backdrop.hidden = true;
+      document.body.style.overflow = "";
+    };
+
+    document.querySelectorAll("[data-open-checkout]").forEach((el) => {
+      el.addEventListener("click", openDrawer);
+    });
+    closeBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeDrawer();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !backdrop.hidden) closeDrawer();
+    });
+
+    document.getElementById("qtyMinus").addEventListener("click", () => {
+      if (qty > 1) { qty -= 1; syncTotal(); }
+    });
+    document.getElementById("qtyPlus").addEventListener("click", () => {
+      if (qty < 10) { qty += 1; syncTotal(); }
+    });
+
+    const params = new URLSearchParams(location.search);
+    const utm = {
+      utm_source: params.get("utm_source") || "",
+      utm_medium: params.get("utm_medium") || "",
+      utm_campaign: params.get("utm_campaign") || ""
+    };
+    const promoFromUrl = params.get("promo");
+    if (promoFromUrl) {
+      form.elements.promo_code.value = promoFromUrl;
     }
 
-    const render = () => {
-      raf = 0;
-      const isDesktop = window.innerWidth > 1020;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (form.elements.website.value.trim()) return;
 
-      let p = 0;
-      if (isDesktop) {
-        // Immediate vertical tap on the very first 140px of scroll — zero lengthened Hero!
-        p = Math.max(0, Math.min(1, window.scrollY / 140));
-      } else {
-        const vRect = visual.getBoundingClientRect();
-        const start = window.innerHeight * 0.62;
-        const end = window.innerHeight * 0.14;
-        p = Math.max(0, Math.min(1, (start - vRect.top) / Math.max(1, start - end)));
-      }
+      statusBox.hidden = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Создаём платёж…";
 
-      if (manualOverride !== null && p < 0.12) {
-        return;
-      }
-      if (p >= 0.12) {
-        manualOverride = null;
-      }
+      const payload = {
+        quantity: qty,
+        full_name: form.elements.full_name.value.trim(),
+        phone: form.elements.phone.value.trim(),
+        email: form.elements.email.value.trim(),
+        delivery_service: form.elements.delivery_service.value,
+        pvz_address: form.elements.pvz_address.value.trim(),
+        promo_code: form.elements.promo_code.value.trim(),
+        consent_version: "2026-12-20",
+        ...utm
+      };
 
-      const maxLift = isDesktop ? -48 : -42;
-
-      let k = 0;
-      if (p < 0.65) {
-        k = easeOut(p / 0.65);
-      } else {
-        k = 1;
-      }
-
-      const rx = 5 * (1 - k);
-      const scale = 0.985 + 0.015 * k;
-
-      rig.style.setProperty("--py", `${(maxLift * k).toFixed(1)}px`);
-      rig.style.setProperty("--prx", `${rx.toFixed(2)}deg`);
-      rig.style.setProperty("--pscale", scale.toFixed(4));
-      rig.style.setProperty("--contact", k.toFixed(3));
-
-      setLockedState(p >= 0.55, true);
-    };
-
-    const schedule = () => {
-      if (!raf) raf = window.requestAnimationFrame(render);
-    };
-
-    // Click/tap directly on the visual for an instant vertical tap preview
-    window.manualToggleLock = () => {
-      const targetLocked = !locked;
-      manualOverride = targetLocked;
-      const isDesktop = window.innerWidth > 1020;
-      const maxLift = isDesktop ? -48 : -42;
-
-      rig.style.transition = "transform 0.48s cubic-bezier(0.22, 1, 0.36, 1)";
-      rig.style.setProperty("--py", `${maxLift}px`);
-      rig.style.setProperty("--prx", "0deg");
-      rig.style.setProperty("--pscale", "1");
-      rig.style.setProperty("--contact", "1");
-
-      setTimeout(() => {
-        setLockedState(targetLocked, true);
-      }, 360);
-
-      setTimeout(() => {
-        if (targetLocked) {
-          // Stay gently poised near the block while locked, or glide back to rest if unlocking
-          rig.style.setProperty("--py", `${Math.round(maxLift * 0.35)}px`);
-          rig.style.setProperty("--prx", "2deg");
-          rig.style.setProperty("--pscale", "0.995");
-          rig.style.setProperty("--contact", "0.45");
-        } else {
-          rig.style.setProperty("--py", "0px");
-          rig.style.setProperty("--prx", "5deg");
-          rig.style.setProperty("--pscale", "0.985");
-          rig.style.setProperty("--contact", "0");
+      try {
+        const res = await fetch(CHECKOUT_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.payment_url) {
+          throw new Error(data.detail || "Сервер оплаты временно недоступен");
         }
-        setTimeout(() => {
-          rig.style.transition = "";
-        }, 500);
-      }, 880);
-    };
-
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    render();
-  })();
-
-  // Mobile Sticky Bar
-  (() => {
-    const sticky = document.getElementById("mobileSticky");
-    if (!sticky) return;
-
-    const onScroll = () => {
-      if (window.scrollY > 520) {
-        sticky.classList.add("is-visible");
-      } else {
-        sticky.classList.remove("is-visible");
+        location.href = data.payment_url;
+      } catch (_) {
+        statusBox.hidden = false;
+        statusBox.innerHTML =
+          "Онлайн-оплата сейчас подключается. Чтобы оформить заказ напрямую без ожидания, напишите на <a href=\"mailto:focusblock@yandex.ru\">focusblock@yandex.ru</a> — пришлём ссылку на оплату (СБП / карта) и отправим в тот же день.";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Перейти к оплате";
       }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    });
   })();
-
-  // Pre-order form handler
-  function handlePreorder(e, form) {
-    e.preventDefault();
-    const input = form.querySelector('input[name="contact"]');
-    const val = input.value.trim();
-    if (!val) return;
-
-    try {
-      const list = JSON.parse(localStorage.getItem("focusblock_waitlist") || "[]");
-      list.push({ contact: val, date: new Date().toISOString() });
-      localStorage.setItem("focusblock_waitlist", JSON.stringify(list));
-    } catch (_) {}
-
-    const bar = form.querySelector(".preorder-bar");
-    const consent = form.querySelector(".consent-row");
-    const success = form.querySelector(".form-success");
-    if (bar) bar.style.display = "none";
-    if (consent) consent.style.display = "none";
-    if (success) success.style.display = "block";
-  }
 </script>
 </body>
 </html>
