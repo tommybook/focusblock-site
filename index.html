@@ -511,8 +511,10 @@
     const mountYaWidget = (city) => {
       if (!window.YaDelivery) return;
       const stage = document.getElementById("yaDeliveryWidget");
+      const wrap = stage && stage.parentElement;
       if (!stage) return;
-      const pxHeight = Math.min(Math.round(window.innerHeight * 0.68), 540) + "px";
+      const measured = wrap ? Math.floor(wrap.getBoundingClientRect().height) : 0;
+      const pxHeight = (measured >= 280 ? measured : Math.min(Math.round(window.innerHeight * 0.72), 540)) + "px";
       stage.innerHTML = "";
       window.YaDelivery.createWidget({
         containerId: "yaDeliveryWidget",
@@ -533,7 +535,9 @@
 
     const ensureYaWidgetLoaded = () => {
       if (window.YaDelivery) {
-        if (!yaWidgetMounted) mountYaWidget(selectedCity);
+        if (!yaWidgetMounted) {
+          requestAnimationFrame(() => mountYaWidget(selectedCity));
+        }
         return;
       }
       if (yaScriptLoading) return;
@@ -541,7 +545,9 @@
       if (mapLoading) mapLoading.hidden = false;
 
       const onReady = () => {
-        if (!yaWidgetMounted) mountYaWidget(selectedCity);
+        if (!yaWidgetMounted) {
+          requestAnimationFrame(() => mountYaWidget(selectedCity));
+        }
       };
       document.addEventListener("YaNddWidgetLoad", onReady, { once: true });
 
