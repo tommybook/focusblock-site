@@ -888,6 +888,146 @@ p {
   color: var(--light-muted);
 }
 
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pvz-map-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--light-line-strong);
+  background: var(--obsidian);
+  color: var(--light);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
+}
+
+.pvz-map-btn:hover {
+  background: var(--paper);
+  color: var(--obsidian);
+  border-color: var(--paper);
+}
+
+.pvz-map-btn[hidden] {
+  display: none;
+}
+
+.map-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(6, 7, 9, 0.82);
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-modal-backdrop[hidden] {
+  display: none;
+}
+
+.map-modal {
+  width: min(880px, 100%);
+  max-height: 92vh;
+  background: var(--graphite);
+  border: 1px solid var(--light-line-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--light);
+}
+
+.map-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--light-line);
+}
+
+.map-modal-head h3 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.map-modal-sub {
+  display: block;
+  font-size: 12.5px;
+  color: var(--light-hint);
+  margin-top: 2px;
+}
+
+.map-city-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--light-line);
+  background: var(--obsidian);
+}
+
+.city-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--light-line);
+  background: transparent;
+  color: var(--light-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+}
+
+.city-chip:hover {
+  border-color: var(--light-line-strong);
+  color: var(--light);
+}
+
+.city-chip.is-active {
+  background: var(--paper);
+  color: var(--obsidian);
+  border-color: var(--paper);
+  font-weight: 600;
+}
+
+.map-widget-stage {
+  position: relative;
+  width: 100%;
+  height: min(68vh, 540px);
+  background: #f5f5f3;
+}
+
+.map-widget-stage #yaDeliveryWidget {
+  width: 100%;
+  height: 100%;
+}
+
+.map-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #444;
+  background: #f5f5f3;
+  z-index: 2;
+}
+
+.map-loading[hidden] {
+  display: none;
+}
+
 .field input,
 .field select {
   width: 100%;

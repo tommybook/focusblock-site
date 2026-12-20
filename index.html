@@ -351,7 +351,10 @@
       </div>
 
       <div class="field">
-        <label for="orderPvz">Город и&nbsp;удобный адрес ПВЗ</label>
+        <div class="field-label-row">
+          <label for="orderPvz">Город и&nbsp;удобный адрес ПВЗ</label>
+          <button type="button" class="pvz-map-btn" id="openPvzMap">Выбрать на&nbsp;карте</button>
+        </div>
         <input id="orderPvz" name="pvz_address" type="text" required placeholder="Москва, ул. Покровка, 20">
       </div>
 
@@ -379,6 +382,31 @@
 
       <div class="checkout-status" id="checkoutStatus" role="status" aria-live="polite" hidden></div>
     </form>
+  </div>
+</div>
+
+<!-- Interactive Yandex Delivery PVZ Map Modal -->
+<div class="map-modal-backdrop" id="pvzMapBackdrop" hidden>
+  <div class="map-modal" role="dialog" aria-modal="true" aria-labelledby="pvzMapTitle">
+    <div class="map-modal-head">
+      <div>
+        <h3 id="pvzMapTitle">Выберите пункт выдачи на&nbsp;карте</h3>
+        <span class="map-modal-sub">Яндекс Доставка · бесплатно по&nbsp;РФ</span>
+      </div>
+      <button type="button" class="drawer-close" id="closePvzMap" aria-label="Закрыть карту">×</button>
+    </div>
+    <div class="map-city-bar" id="mapCityBar" aria-label="Быстрый выбор города">
+      <button type="button" class="city-chip is-active" data-city="Москва">Москва</button>
+      <button type="button" class="city-chip" data-city="Санкт-Петербург">Санкт-Петербург</button>
+      <button type="button" class="city-chip" data-city="Казань">Казань</button>
+      <button type="button" class="city-chip" data-city="Екатеринбург">Екатеринбург</button>
+      <button type="button" class="city-chip" data-city="Новосибирск">Новосибирск</button>
+      <button type="button" class="city-chip" data-city="Краснодар">Краснодар</button>
+    </div>
+    <div class="map-widget-stage">
+      <div class="map-loading" id="mapLoading">Загружаем карту пунктов выдачи…</div>
+      <div id="yaDeliveryWidget"></div>
+    </div>
   </div>
 </div>
 
@@ -445,7 +473,132 @@
       if (e.target === backdrop) closeDrawer();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !backdrop.hidden) closeDrawer();
+      if (e.key === "Escape") {
+        if (mapBackdrop && !mapBackdrop.hidden) {
+          closePvzMap();
+        } else if (!backdrop.hidden) {
+          closeDrawer();
+        }
+      }
+    });
+
+    // Interactive Yandex Delivery PVZ map (lazy-loaded on click)
+    const deliverySelect = document.getElementById("orderDelivery");
+    const openMapBtn = document.getElementById("openPvzMap");
+    const mapBackdrop = document.getElementById("pvzMapBackdrop");
+    const closeMapBtn = document.getElementById("closePvzMap");
+    const mapCityBar = document.getElementById("mapCityBar");
+    const mapLoading = document.getElementById("mapLoading");
+    const pvzInput = document.getElementById("orderPvz");
+
+    let yaWidgetMounted = false;
+    let yaScriptLoading = false;
+    let selectedCity = "Москва";
+
+    const syncMapButtonVisibility = () => {
+      if (!openMapBtn || !deliverySelect) return;
+      const isYandex = deliverySelect.value === "yandex";
+      openMapBtn.hidden = !isYandex;
+      pvzInput.placeholder = isYandex
+        ? "Выберите на карте или введите адрес ПВЗ"
+        : "Москва, ул. Покровка, 20 (ПВЗ СДЭК)";
+    };
+    if (deliverySelect) {
+      deliverySelect.addEventListener("change", syncMapButtonVisibility);
+      syncMapButtonVisibility();
+    }
+
+    const mountYaWidget = (city) => {
+      if (!window.YaDelivery) return;
+      if (yaWidgetMounted && typeof window.YaDelivery.setParams === "function") {
+        window.YaDelivery.setParams({ city });
+        return;
+      }
+      const container = document.getElementById("yaDeliveryWidget");
+      if (container) container.innerHTML = "";
+      window.YaDelivery.createWidget({
+        containerId: "yaDeliveryWidget",
+        params: {
+          city,
+          size: { height: "100%", width: "100%" },
+          delivery_price: "Бесплатно",
+          show_select_button: true,
+          filter: {
+            type: ["pickup_point", "terminal"],
+            is_yandex_branded: false
+          }
+        }
+      });
+      yaWidgetMounted = true;
+      if (mapLoading) mapLoading.hidden = true;
+    };
+
+    const ensureYaWidgetLoaded = () => {
+      if (window.YaDelivery) {
+        mountYaWidget(selectedCity);
+        return;
+      }
+      if (yaScriptLoading) return;
+      yaScriptLoading = true;
+      if (mapLoading) mapLoading.hidden = false;
+
+      const onReady = () => mountYaWidget(selectedCity);
+      window.addEventListener("YaNddWidgetLoad", onReady, { once: true });
+
+      const script = document.createElement("script");
+      script.src = "https://widget-pvz.dostavka.yandex.net/widget.js";
+      script.async = true;
+      script.onerror = () => {
+        yaScriptLoading = false;
+        if (mapLoading) {
+          mapLoading.textContent = "Не удалось загрузить карту. Введите адрес ПВЗ вручную в форме.";
+        }
+      };
+      document.head.appendChild(script);
+    };
+
+    const openPvzMap = () => {
+      if (!mapBackdrop) return;
+      mapBackdrop.hidden = false;
+      ensureYaWidgetLoaded();
+    };
+
+    const closePvzMap = () => {
+      if (!mapBackdrop) return;
+      mapBackdrop.hidden = true;
+    };
+
+    if (openMapBtn) openMapBtn.addEventListener("click", openPvzMap);
+    if (closeMapBtn) closeMapBtn.addEventListener("click", closePvzMap);
+    if (mapBackdrop) {
+      mapBackdrop.addEventListener("click", (e) => {
+        if (e.target === mapBackdrop) closePvzMap();
+      });
+    }
+
+    if (mapCityBar) {
+      mapCityBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-city]");
+        if (!btn) return;
+        selectedCity = btn.getAttribute("data-city") || "Москва";
+        mapCityBar.querySelectorAll(".city-chip").forEach((c) => {
+          c.classList.toggle("is-active", c === btn);
+        });
+        mountYaWidget(selectedCity);
+      });
+    }
+
+    document.addEventListener("YaNddWidgetPointSelected", (e) => {
+      const detail = (e && e.detail) || {};
+      const addr = detail.address || {};
+      const fullAddress =
+        addr.full_address ||
+        [addr.locality, addr.street, addr.house].filter(Boolean).join(", ");
+      if (fullAddress && pvzInput) {
+        pvzInput.value = fullAddress;
+        closePvzMap();
+        pvzInput.focus();
+      }
     });
 
     document.getElementById("qtyMinus").addEventListener("click", () => {
