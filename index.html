@@ -772,10 +772,10 @@
       const coords = CITY_COORDS[city] || CITY_COORDS["Москва"];
       if (!cdekMap) {
         cdekMap = window.L.map("cdekMapWidget", { zoomControl: true }).setView(coords, 12);
-        window.L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-          subdomains: "abcd",
-          maxZoom: 20,
-          attribution: "&copy; OpenStreetMap &copy; CARTO"
+        window.L.tileLayer("https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1", {
+          subdomains: "0123",
+          maxZoom: 18,
+          attribution: "&copy; 2ГИС"
         }).addTo(cdekMap);
         cdekLayer = window.L.layerGroup().addTo(cdekMap);
         cdekMap.on("moveend", () => {
