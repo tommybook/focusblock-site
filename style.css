@@ -1095,6 +1095,8 @@ p {
 }
 
 .cdek-map-search {
+  display: flex;
+  gap: 8px;
   padding: 10px 16px;
   border-bottom: 1px solid var(--light-line);
   background: var(--obsidian);
@@ -1105,7 +1107,8 @@ p {
 }
 
 .cdek-map-search input {
-  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
   height: 40px;
   padding: 0 12px;
   border-radius: 8px;
@@ -1113,6 +1116,26 @@ p {
   background: var(--graphite);
   color: var(--light);
   font-size: 16px;
+}
+
+.cdek-geo-btn {
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--light-line-strong);
+  background: var(--graphite);
+  color: var(--light);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cdek-geo-btn:hover {
+  background: var(--paper);
+  color: var(--obsidian);
+  border-color: var(--paper);
 }
 
 .cdek-map-search input::placeholder {
