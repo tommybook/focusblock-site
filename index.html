@@ -851,11 +851,10 @@
       if (!window.L || !pvzStageEl) return;
       const coords = CITY_COORDS[city] || CITY_COORDS["Москва"];
       if (!pvzMap) {
-        pvzMap = window.L.map("cdekMapWidget", { zoomControl: true }).setView(coords, 12);
+        pvzMap = window.L.map("cdekMapWidget", { zoomControl: true, attributionControl: false }).setView(coords, 12);
         window.L.tileLayer("https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1", {
           subdomains: "0123",
-          maxZoom: 18,
-          attribution: "&copy; 2ГИС"
+          maxZoom: 18
         }).addTo(pvzMap);
         pvzLayer = window.L.layerGroup().addTo(pvzMap);
         pvzMap.on("moveend", () => {
