@@ -378,7 +378,7 @@
         <strong class="num" id="orderTotal">2&nbsp;990&nbsp;₽</strong>
       </div>
 
-      <button type="submit" class="btn-primary" id="checkoutSubmit" style="width:100%">Перейти к&nbsp;оплате</button>
+      <button type="submit" class="btn-primary" id="checkoutSubmit" style="width:100%" disabled>Перейти к&nbsp;оплате</button>
 
       <div class="checkout-status" id="checkoutStatus" role="status" aria-live="polite" hidden></div>
     </form>
@@ -1018,9 +1018,23 @@
       applyPromoCode();
     }
 
+    const acceptOffer = form.elements.accept_offer;
+    const acceptPd = form.elements.accept_pd;
+    let isSubmitting = false;
+
+    const syncSubmitState = () => {
+      submitBtn.disabled = isSubmitting || !(acceptOffer && acceptOffer.checked && acceptPd && acceptPd.checked);
+    };
+
+    if (acceptOffer) acceptOffer.addEventListener("change", syncSubmitState);
+    if (acceptPd) acceptPd.addEventListener("change", syncSubmitState);
+    window.addEventListener("pageshow", syncSubmitState);
+    syncSubmitState();
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (form.elements.website.value.trim()) return;
+      if (isSubmitting || !(acceptOffer && acceptOffer.checked && acceptPd && acceptPd.checked)) return;
 
       if (!(pvzCodeInput && pvzCodeInput.value.trim()) || !(deliveryInput && deliveryInput.value.trim())) {
         statusBox.hidden = false;
@@ -1032,7 +1046,8 @@
 
       statusBox.hidden = true;
       delete statusBox.dataset.kind;
-      submitBtn.disabled = true;
+      isSubmitting = true;
+      syncSubmitState();
       submitBtn.textContent = "Создаём платёж…";
 
       const payload = {
@@ -1063,7 +1078,8 @@
         statusBox.hidden = false;
         statusBox.innerHTML =
           "Онлайн-оплата сейчас подключается. Чтобы оформить заказ напрямую без ожидания, напишите на <a href=\"mailto:focusblock@yandex.ru\">focusblock@yandex.ru</a> — пришлём ссылку на оплату (СБП / карта) и отправим в тот же день.";
-        submitBtn.disabled = false;
+        isSubmitting = false;
+        syncSubmitState();
         submitBtn.textContent = "Перейти к оплате";
       }
     });

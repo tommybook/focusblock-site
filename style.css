@@ -209,12 +209,17 @@ p {
   transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   opacity: 0.9;
 }
 
-.btn-primary:active {
+.btn-primary:active:not(:disabled) {
   transform: scale(0.99);
+}
+
+.btn-primary:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
 }
 
 .btn-ghost {
