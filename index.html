@@ -356,7 +356,11 @@
 
       <div class="field">
         <label for="orderPromo">Промокод (если есть)</label>
-        <input id="orderPromo" name="promo_code" type="text" autocomplete="off" placeholder="Необязательно">
+        <div class="promo-row">
+          <input id="orderPromo" name="promo_code" type="text" autocomplete="off" placeholder="Необязательно">
+          <button type="button" class="promo-apply-btn" id="applyPromoBtn">Применить</button>
+        </div>
+        <div class="promo-msg" id="promoMsg" hidden></div>
       </div>
 
       <label class="check-row">
@@ -446,23 +450,98 @@
   (() => {
     const UNIT_PRICE = 2990;
     const CHECKOUT_API_URL = "https://api.focusblock.ru/api/orders";
+    const PROMO_CHECK_URL = "https://api.focusblock.ru/api/promo/check";
 
     const backdrop = document.getElementById("checkoutBackdrop");
     const closeBtn = document.getElementById("closeCheckout");
     const form = document.getElementById("checkoutForm");
     const qtyValue = document.getElementById("qtyValue");
     const orderTotal = document.getElementById("orderTotal");
+    const promoInput = document.getElementById("orderPromo");
+    const applyPromoBtn = document.getElementById("applyPromoBtn");
+    const promoMsg = document.getElementById("promoMsg");
     const submitBtn = document.getElementById("checkoutSubmit");
     const statusBox = document.getElementById("checkoutStatus");
     if (!backdrop || !form) return;
 
     let qty = 1;
+    let appliedPromoPct = 0;
+    let appliedPromoCode = "";
 
     const formatRub = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0₽";
     const syncTotal = () => {
       qtyValue.textContent = String(qty);
-      orderTotal.textContent = formatRub(qty * UNIT_PRICE);
+      const base = qty * UNIT_PRICE;
+      if (appliedPromoPct > 0) {
+        const finalRub = Math.max(100, Math.round(base * (100 - appliedPromoPct) / 100));
+        orderTotal.innerHTML =
+          '<s class="total-old">' + formatRub(base) + "</s> " + formatRub(finalRub);
+      } else {
+        orderTotal.textContent = formatRub(base);
+      }
     };
+
+    const applyPromoCode = async () => {
+      if (!promoInput || !applyPromoBtn || !promoMsg) return;
+      const code = promoInput.value.trim();
+      if (!code) {
+        appliedPromoPct = 0;
+        appliedPromoCode = "";
+        promoMsg.hidden = true;
+        syncTotal();
+        return;
+      }
+      applyPromoBtn.disabled = true;
+      const prevLabel = applyPromoBtn.textContent;
+      applyPromoBtn.textContent = "…";
+      try {
+        const res = await fetch(
+          PROMO_CHECK_URL + "?code=" + encodeURIComponent(code) + "&quantity=" + qty
+        );
+        const data = await res.json();
+        if (res.ok && data.valid) {
+          appliedPromoPct = Number(data.discount_pct) || 0;
+          appliedPromoCode = data.code || code.toUpperCase();
+          promoInput.value = appliedPromoCode;
+          promoMsg.className = "promo-msg is-ok";
+          promoMsg.textContent =
+            "✓ Промокод " + appliedPromoCode + " применён (−" + appliedPromoPct + "%)";
+          promoMsg.hidden = false;
+        } else {
+          appliedPromoPct = 0;
+          appliedPromoCode = "";
+          promoMsg.className = "promo-msg is-err";
+          promoMsg.textContent = "Промокод не найден";
+          promoMsg.hidden = false;
+        }
+        syncTotal();
+      } catch (_) {
+        promoMsg.className = "promo-msg is-err";
+        promoMsg.textContent = "Не удалось проверить промокод";
+        promoMsg.hidden = false;
+      } finally {
+        applyPromoBtn.disabled = false;
+        applyPromoBtn.textContent = prevLabel;
+      }
+    };
+
+    if (applyPromoBtn) applyPromoBtn.addEventListener("click", applyPromoCode);
+    if (promoInput) {
+      promoInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          applyPromoCode();
+        }
+      });
+      promoInput.addEventListener("input", () => {
+        if (appliedPromoCode && promoInput.value.trim().toUpperCase() !== appliedPromoCode) {
+          appliedPromoPct = 0;
+          appliedPromoCode = "";
+          if (promoMsg) promoMsg.hidden = true;
+          syncTotal();
+        }
+      });
+    }
 
     const openDrawer = () => {
       backdrop.hidden = false;
@@ -937,6 +1016,7 @@
     const promoFromUrl = params.get("promo");
     if (promoFromUrl) {
       form.elements.promo_code.value = promoFromUrl;
+      applyPromoCode();
     }
 
     form.addEventListener("submit", async (e) => {
