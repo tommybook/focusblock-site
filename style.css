@@ -1595,6 +1595,40 @@ footer.wrap .small {
   }
 }
 
+.success-tg-box {
+  margin-top: 28px;
+  padding: 20px 24px;
+  border: 1px solid var(--light-line-strong);
+  border-radius: 12px;
+  background: var(--obsidian-2);
+  max-width: 520px;
+}
+
+.success-tg-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--light);
+}
+
+.success-tg-desc {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--light-muted);
+}
+
+.success-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.success-support {
+  margin-top: 24px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
