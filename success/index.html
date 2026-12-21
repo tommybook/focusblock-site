@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b0c0e">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=20261221">
 </head>
 <body>
 <header class="site-header wrap">
@@ -17,21 +17,40 @@
   </a>
 </header>
 
-<main class="wrap legal-doc" style="padding-top:72px;padding-bottom:96px">
-  <img src="/img/mark.svg" alt="" width="48" height="28" style="display:block;margin-bottom:24px">
-  <h1>Спасибо за заказ</h1>
-  <p class="lead" id="order-line">Оплата получена. Чек придёт на вашу почту, а трек-номер доставки — сразу после отправки (в течение 1–3 рабочих дней).</p>
-
-  <div class="success-tg-box">
-    <p class="success-tg-title">Уведомления о доставке в Telegram</p>
-    <p class="success-tg-desc">Подключите бота — пришлём подтверждение заказа, трек-номер после отправки и напомним, когда посылка приедет в ПВЗ.</p>
-    <a class="btn-primary" id="tg-notify-btn" href="https://t.me/focusblock_orders_bot" target="_blank" rel="noopener">Получать статусы в Telegram</a>
+<main class="wrap success-page">
+  <div class="success-status">
+    <span class="hero-status-dot" aria-hidden="true"></span>
+    <span id="order-badge">Оплата получена</span>
   </div>
 
-  <p class="success-actions">
+  <h1 class="success-title">Спасибо за заказ</h1>
+  <p class="success-lead" id="order-line">Чек уже летит на вашу почту. Отправим Focus Block в течение 1–3&nbsp;рабочих дней и сразу пришлём трек-номер.</p>
+
+  <section class="success-tg-card" aria-labelledby="tg-card-title">
+    <h2 class="success-tg-title" id="tg-card-title">Статусы доставки в Telegram</h2>
+    <p class="success-tg-desc">Подключите бота — без спама, только три уведомления по вашему заказу:</p>
+
+    <ol class="success-steps">
+      <li><span class="success-step-num">01</span><span>Заказ принят и оплачен</span></li>
+      <li><span class="success-step-num">02</span><span>Отправлен — трек-номер и ориентировочный срок</span></li>
+      <li><span class="success-step-num">03</span><span>Доставлен в ПВЗ — адрес и срок хранения</span></li>
+    </ol>
+
+    <div class="success-tg-cta">
+      <a class="btn-primary success-tg-btn" id="tg-notify-btn" href="https://t.me/focusblock_orders_bot" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21.2 4.6L2.9 11.7c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.1.9.8.9.5 0 .8-.2 1.1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.7-1.4zM8.5 14.1l9.4-5.9c.5-.3.9-.1.5.2l-7.7 7-.3 3.2-1.9-4.5z" fill="currentColor"/>
+        </svg>
+        <span>Получать статусы в Telegram</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="success-actions">
     <a class="btn-ghost" href="/get/">Установить приложение заранее</a>
     <a class="btn-ghost" href="/">Вернуться на главную</a>
-  </p>
+  </div>
+
   <p class="small success-support">Вопросы по заказу: <a href="mailto:focusblock@yandex.ru">focusblock@yandex.ru</a></p>
 </main>
 
@@ -39,8 +58,10 @@
   (function () {
     var order = (new URLSearchParams(location.search).get("order") || "").trim();
     if (order) {
-      document.getElementById("order-line").textContent =
-        "Заказ № " + order + " оформлен. Чек придёт на вашу почту, а трек-номер доставки — сразу после отправки (в течение 1–3 рабочих дней).";
+      var badge = document.getElementById("order-badge");
+      if (badge) {
+        badge.textContent = "Оплата получена · заказ " + order;
+      }
       var tgBtn = document.getElementById("tg-notify-btn");
       if (tgBtn) {
         tgBtn.href = "https://t.me/focusblock_orders_bot?start=order_" + encodeURIComponent(order);
