@@ -388,13 +388,13 @@
   </div>
 </div>
 
-<!-- Interactive Yandex Delivery PVZ Map Modal -->
+<!-- Interactive PVZ Map Modal (Yandex Delivery & CDEK) -->
 <div class="map-modal-backdrop" id="pvzMapBackdrop" hidden>
   <div class="map-modal" role="dialog" aria-modal="true" aria-labelledby="pvzMapTitle">
     <div class="map-modal-head">
       <div>
         <h3 id="pvzMapTitle">Выберите пункт выдачи на&nbsp;карте</h3>
-        <span class="map-modal-sub">Яндекс Доставка · бесплатно по&nbsp;РФ</span>
+        <span class="map-modal-sub" id="pvzMapSub">Яндекс Доставка · бесплатно по&nbsp;РФ</span>
       </div>
       <button type="button" class="drawer-close" id="closePvzMap" aria-label="Закрыть карту">×</button>
     </div>
@@ -406,9 +406,20 @@
       <button type="button" class="city-chip" data-city="Новосибирск">Новосибирск</button>
       <button type="button" class="city-chip" data-city="Краснодар">Краснодар</button>
     </div>
+    <div class="cdek-map-search" id="cdekMapSearchWrap" hidden>
+      <input id="cdekMapSearch" type="search" autocomplete="off" placeholder="Найти город, улицу или метро СДЭК…">
+    </div>
     <div class="map-widget-stage">
       <div class="map-loading" id="mapLoading">Загружаем карту пунктов выдачи…</div>
       <div id="yaDeliveryWidget"></div>
+      <div id="cdekMapWidget" hidden></div>
+      <div class="cdek-map-card" id="cdekMapCard" hidden>
+        <div class="cdek-map-card-info">
+          <strong id="cdekCardAddr"></strong>
+          <span id="cdekCardMeta"></span>
+        </div>
+        <button type="button" class="btn-primary cdek-map-pick-btn" id="cdekCardPick">Выбрать этот ПВЗ</button>
+      </div>
     </div>
   </div>
 </div>
@@ -650,17 +661,172 @@
     const syncMapButtonVisibility = () => {
       if (!openMapBtn || !deliverySelect) return;
       const isYandex = deliverySelect.value === "yandex";
-      openMapBtn.hidden = !isYandex;
+      openMapBtn.hidden = false;
       clearCdekSelection();
       hideCdekSuggest();
       pvzInput.value = "";
       pvzInput.placeholder = isYandex
         ? "Выберите на карте или введите адрес ПВЗ"
-        : "Начните вводить город или улицу (выбор из списка СДЭК)";
+        : "Начните вводить город или выберите ПВЗ СДЭК на карте";
     };
     if (deliverySelect) {
       deliverySelect.addEventListener("change", syncMapButtonVisibility);
       syncMapButtonVisibility();
+    }
+
+    const CITY_COORDS = {
+      "Москва": [55.7558, 37.6173],
+      "Санкт-Петербург": [59.9343, 30.3351],
+      "Казань": [55.7961, 49.1064],
+      "Екатеринбург": [56.8389, 60.6057],
+      "Новосибирск": [55.0084, 82.9357],
+      "Краснодар": [45.0355, 38.9753]
+    };
+    const CDEK_MAP_URL = "https://api.focusblock.ru/api/pvz/cdek/map";
+    const mapSubEl = document.getElementById("pvzMapSub");
+    const yaStageEl = document.getElementById("yaDeliveryWidget");
+    const cdekStageEl = document.getElementById("cdekMapWidget");
+    const cdekSearchWrap = document.getElementById("cdekMapSearchWrap");
+    const cdekSearchInput = document.getElementById("cdekMapSearch");
+    const cdekCard = document.getElementById("cdekMapCard");
+    const cdekCardAddr = document.getElementById("cdekCardAddr");
+    const cdekCardMeta = document.getElementById("cdekCardMeta");
+    const cdekCardPick = document.getElementById("cdekCardPick");
+
+    let leafletLoading = false;
+    let cdekMap = null;
+    let cdekLayer = null;
+    let cdekMapTimer = null;
+    let cdekMapAbort = null;
+    let cdekSelectedPoint = null;
+
+    const showCdekPointCard = (pt) => {
+      cdekSelectedPoint = pt;
+      if (!cdekCard || !cdekCardAddr || !cdekCardMeta) return;
+      cdekCardAddr.textContent = pt.full_address;
+      const kind = pt.pvz_type === "POSTAMAT" ? "Постамат СДЭК" : "ПВЗ СДЭК";
+      cdekCardMeta.textContent = [kind + " · " + pt.code, pt.work_time].filter(Boolean).join(" · ");
+      cdekCard.hidden = false;
+    };
+
+    if (cdekCardPick) {
+      cdekCardPick.addEventListener("click", () => {
+        if (cdekSelectedPoint) {
+          applyCdekItem(cdekSelectedPoint);
+          closePvzMap();
+        }
+      });
+    }
+
+    const loadCdekMarkersInView = async () => {
+      if (!cdekMap || !cdekLayer || !window.L) return;
+      const b = cdekMap.getBounds();
+      if (cdekMapAbort) cdekMapAbort.abort();
+      cdekMapAbort = new AbortController();
+      const url =
+        CDEK_MAP_URL +
+        "?south=" + b.getSouth().toFixed(5) +
+        "&west=" + b.getWest().toFixed(5) +
+        "&north=" + b.getNorth().toFixed(5) +
+        "&east=" + b.getEast().toFixed(5) +
+        "&limit=250";
+      try {
+        const res = await fetch(url, { signal: cdekMapAbort.signal });
+        if (!res.ok) return;
+        const data = await res.json();
+        const items = Array.isArray(data.items) ? data.items : [];
+        cdekLayer.clearLayers();
+        items.forEach((pt) => {
+          if (!pt.lat || !pt.lon) return;
+          const marker = window.L.circleMarker([pt.lat, pt.lon], {
+            radius: 7,
+            color: "#ffffff",
+            weight: 2,
+            fillColor: pt.pvz_type === "POSTAMAT" ? "#0f766e" : "#1ab248",
+            fillOpacity: 0.95
+          });
+          marker.on("click", () => showCdekPointCard(pt));
+          marker.addTo(cdekLayer);
+        });
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    };
+
+    const initCdekMap = (city) => {
+      if (!window.L || !cdekStageEl) return;
+      const coords = CITY_COORDS[city] || CITY_COORDS["Москва"];
+      if (!cdekMap) {
+        cdekMap = window.L.map("cdekMapWidget", { zoomControl: true }).setView(coords, 12);
+        window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 18,
+          attribution: "&copy; OpenStreetMap"
+        }).addTo(cdekMap);
+        cdekLayer = window.L.layerGroup().addTo(cdekMap);
+        cdekMap.on("moveend", () => {
+          clearTimeout(cdekMapTimer);
+          cdekMapTimer = setTimeout(loadCdekMarkersInView, 180);
+        });
+      } else {
+        cdekMap.setView(coords, 12);
+      }
+      if (mapLoading) mapLoading.hidden = true;
+      setTimeout(() => {
+        if (cdekMap) {
+          cdekMap.invalidateSize();
+          loadCdekMarkersInView();
+        }
+      }, 60);
+    };
+
+    const ensureLeafletLoaded = () => {
+      if (window.L) {
+        requestAnimationFrame(() => initCdekMap(selectedCity));
+        return;
+      }
+      if (leafletLoading) return;
+      leafletLoading = true;
+      if (mapLoading) {
+        mapLoading.textContent = "Загружаем карту ПВЗ СДЭК…";
+        mapLoading.hidden = false;
+      }
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "/vendor/leaflet.css";
+      document.head.appendChild(css);
+
+      const script = document.createElement("script");
+      script.src = "/vendor/leaflet.js";
+      script.async = true;
+      script.onload = () => {
+        leafletLoading = false;
+        requestAnimationFrame(() => initCdekMap(selectedCity));
+      };
+      script.onerror = () => {
+        leafletLoading = false;
+        if (mapLoading) mapLoading.textContent = "Не удалось загрузить карту СДЭК.";
+      };
+      document.head.appendChild(script);
+    };
+
+    if (cdekSearchInput) {
+      let mapSearchTimer = null;
+      cdekSearchInput.addEventListener("input", () => {
+        clearTimeout(mapSearchTimer);
+        const q = cdekSearchInput.value.trim();
+        if (q.length < 2) return;
+        mapSearchTimer = setTimeout(async () => {
+          try {
+            const res = await fetch(CDEK_SEARCH_URL + "?q=" + encodeURIComponent(q) + "&limit=1");
+            const data = await res.json();
+            const first = (data.items || [])[0];
+            if (first && first.lat && first.lon && cdekMap) {
+              cdekMap.setView([first.lat, first.lon], 14);
+              showCdekPointCard(first);
+            }
+          } catch (_) {}
+        }, 320);
+      });
     }
 
     const mountYaWidget = (city) => {
@@ -721,8 +887,23 @@
 
     const openPvzMap = () => {
       if (!mapBackdrop) return;
+      const isCdek = deliverySelect && deliverySelect.value === "cdek";
       mapBackdrop.hidden = false;
-      ensureYaWidgetLoaded();
+      if (cdekCard) cdekCard.hidden = true;
+      if (mapSubEl) {
+        mapSubEl.textContent = isCdek
+          ? "СДЭК · бесплатно по РФ"
+          : "Яндекс Доставка · бесплатно по РФ";
+      }
+      if (yaStageEl) yaStageEl.hidden = isCdek;
+      if (cdekStageEl) cdekStageEl.hidden = !isCdek;
+      if (cdekSearchWrap) cdekSearchWrap.hidden = !isCdek;
+
+      if (isCdek) {
+        ensureLeafletLoaded();
+      } else {
+        ensureYaWidgetLoaded();
+      }
     };
 
     const closePvzMap = () => {
@@ -746,7 +927,11 @@
         mapCityBar.querySelectorAll(".city-chip").forEach((c) => {
           c.classList.toggle("is-active", c === btn);
         });
-        mountYaWidget(selectedCity);
+        if (deliverySelect && deliverySelect.value === "cdek") {
+          initCdekMap(selectedCity);
+        } else {
+          mountYaWidget(selectedCity);
+        }
       });
     }
 
